@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"net/url"
 	"strings"
 	"sync"
@@ -252,8 +253,12 @@ func (am *AlertManager) SendAlert(data AlertMessageData) error {
 	if data.Important {
 		if attempted, emailErr := am.sendAlertEmail(data, userAlertSettings.Email); attempted {
 			sentToChannels++
-			if emailErr != nil && firstErr == nil {
-				firstErr = emailErr
+			if emailErr != nil {
+				if firstErr == nil {
+					firstErr = emailErr
+				}
+				// 投递失败进入有限补投（同一条告警 1/5 分钟两次，见 scheduleEmailRetry）。
+				am.scheduleEmailRetry(data, 1)
 			}
 		}
 	}
@@ -289,6 +294,80 @@ func emailConfigured(settings *UserEmailSettings) bool {
 	return settings != nil &&
 		strings.TrimSpace(settings.Host) != "" &&
 		strings.TrimSpace(settings.To) != ""
+}
+
+// 重要告警邮件投递失败后的补投上限：初次发送之外最多补投 2 次（间隔 1/5 分钟）。
+const emailRetryMaxAttempts = 2
+
+// emailRetryDelay 返回第 attempt 次补投前的等待时长；超出补投上限返回 0。
+func emailRetryDelay(attempt int) time.Duration {
+	switch attempt {
+	case 1:
+		return time.Minute
+	case 2:
+		return 5 * time.Minute
+	default:
+		return 0
+	}
+}
+
+// scheduleEmailRetry 在重要告警邮件投递失败后安排有限次数补投（审计建议：
+// 邮件属可安全重复的投递，按全局规则有限次数+递增间隔重试）。补投的是同一
+// 条告警，不受新告警冷却影响，但尊重静默设置；补投前重新读取最新邮箱配置
+// （用户中途改配置或取消邮箱即停止补投）；Hub 重启会丢失在途补投，属可接受。
+func (am *AlertManager) scheduleEmailRetry(data AlertMessageData, attempt int) {
+	if attempt > emailRetryMaxAttempts {
+		return
+	}
+	delay := emailRetryDelay(attempt)
+	if delay <= 0 {
+		return
+	}
+	dataCopy := data
+	time.AfterFunc(delay, func() {
+		// 定时器可能晚于应用关闭触发（测试或停机窗口），兜底恢复避免拖垮进程。
+		defer func() {
+			if r := recover(); r != nil {
+				slog.Error("Alert email retry panicked", "attempt", attempt, "recover", r)
+			}
+		}()
+		if dataCopy.AlertID != "" && IsAlertSilenced(am.hub, dataCopy.UserID, dataCopy.SystemID, dataCopy.AlertID) {
+			am.hub.Logger().Info("Skipped alert email retry: alert silenced", "alert_id", dataCopy.AlertID, "attempt", attempt)
+			return
+		}
+		record, err := am.hub.FindFirstRecordByFilter(
+			"user_settings", "user={:user}",
+			dbx.Params{"user": dataCopy.UserID},
+		)
+		if err != nil {
+			am.hub.Logger().Info("Skipped alert email retry: user settings missing", "user", dataCopy.UserID)
+			return
+		}
+		var settings UserNotificationSettings
+		if err := record.UnmarshalJSONField("settings", &settings); err != nil {
+			am.hub.Logger().Error("Failed to unmarshal user settings for email retry", "err", err)
+			return
+		}
+		if !emailConfigured(settings.Email) {
+			am.hub.Logger().Info("Skipped alert email retry: email no longer configured", "user", dataCopy.UserID)
+			return
+		}
+		am.hub.Logger().Info("Retrying important alert email delivery", "attempt", attempt, "alert_id", dataCopy.AlertID)
+		if attempted, err := am.sendAlertEmail(dataCopy, settings.Email); attempted {
+			if err != nil {
+				am.hub.Logger().Error("Important alert email retry failed", "attempt", attempt, "err", common.RedactSensitiveText(err.Error()))
+				am.scheduleEmailRetry(dataCopy, attempt+1)
+				return
+			}
+			// 补投成功：把通知状态从 failed 修正为 sent（同指纹 upsert）。
+			if dataCopy.AlertID != "" {
+				if err := am.recordAlertNotificationResult(dataCopy, nil); err != nil {
+					am.hub.Logger().Error("Failed to update alert notification state after retry", "err", err)
+				}
+			}
+			am.hub.Logger().Info("Important alert email retry succeeded", "attempt", attempt)
+		}
+	})
 }
 
 // emailNotificationTarget 返回邮件通道留痕用的目标描述，不包含凭据。
