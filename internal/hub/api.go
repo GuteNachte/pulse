@@ -100,7 +100,7 @@ func (h *Hub) registerApiRouteGroup(se *core.ServeEvent, prefix string) error {
 	// get lightweight system summaries for home, clients, and mobile inventory pages
 	apiAuth.GET("/systems/summary", h.listSystemSummaries).BindFunc(clientMonitoringModule)
 	// get lightweight dashboard counters without loading full containers or website monitor lists
-	apiAuth.GET("/dashboard/summary", h.getDashboardSummary)
+	apiAuth.GET("/dashboard/summary", h.getDashboardSummary).BindFunc(h.requireAnyPulseModule("client-monitoring", "website-monitoring"))
 	// asset-centric monitoring registry: host Agent + website HTTP providers
 	apiAuth.GET("/asset-monitoring", h.listAssetMonitorAssets).BindFunc(assetMonitoringModule)
 	apiAuth.DELETE("/asset-monitoring/bindings/{id}", h.deleteAssetMonitorBinding).BindFunc(requireAdminRole).BindFunc(assetMonitoringModule)
@@ -177,11 +177,11 @@ func (h *Hub) registerApiRouteGroup(se *core.ServeEvent, prefix string) error {
 	apiAuth.POST("/asset-enrichment-suggestions/accept-batch", h.acceptAssetEnrichmentSuggestionsBatch).BindFunc(excludeReadOnlyRole).BindFunc(assetCenterModule)
 	apiAuth.POST("/asset-enrichment-suggestions/{id}/accept", h.acceptAssetEnrichmentSuggestion).BindFunc(excludeReadOnlyRole).BindFunc(assetCenterModule)
 	apiAuth.POST("/asset-enrichment-suggestions/{id}/reject", h.rejectAssetEnrichmentSuggestion).BindFunc(excludeReadOnlyRole).BindFunc(assetCenterModule)
-	apiAuth.DELETE("/service-control-rules/{id}", h.deleteServiceControlRule).BindFunc(excludeReadOnlyRole)
+	apiAuth.DELETE("/service-control-rules/{id}", h.deleteServiceControlRule).BindFunc(excludeReadOnlyRole).BindFunc(clientMonitoringModule)
 	// operations extension
-	apiAuth.GET("/operations", h.getOperations)
-	apiAuth.POST("/operations", h.createOperation).BindFunc(excludeReadOnlyRole)
-	apiAuth.GET("/operations/audit", h.getOperationAudit)
+	apiAuth.GET("/operations", h.getOperations).BindFunc(clientMonitoringModule)
+	apiAuth.POST("/operations", h.createOperation).BindFunc(excludeReadOnlyRole).BindFunc(clientMonitoringModule)
+	apiAuth.GET("/operations/audit", h.getOperationAudit).BindFunc(maintenanceModule)
 	apiAuth.GET("/logs", h.getSystemLogs).BindFunc(maintenanceModule)
 	apiAuth.GET("/users", h.listAppUsers).BindFunc(requireAdminRole)
 	apiAuth.POST("/users", h.createAppUser).BindFunc(requireAdminRole)
@@ -215,3 +215,4 @@ func (h *Hub) registerApiRouteGroup(se *core.ServeEvent, prefix string) error {
 	}
 	return nil
 }
+

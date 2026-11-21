@@ -237,6 +237,50 @@ func (h *Hub) requirePulseModule(moduleID string) func(*core.RequestEvent) error
 	}
 }
 
+// requireAnyPulseModule 列表内任一模块启用即放行（聚合型接口的纵深防御：
+// 只有相关模块全部关闭时才拦截）。全部关闭时按最后一个关闭模块返回 503。
+func (h *Hub) requireAnyPulseModule(moduleIDs ...string) func(*core.RequestEvent) error {
+	return func(e *core.RequestEvent) error {
+		userID := ""
+		if e.Auth != nil {
+			userID = e.Auth.Id
+		}
+		enabledAny := false
+		lastModuleID := ""
+		lastModuleName := ""
+		for _, moduleID := range moduleIDs {
+			policy, ok := pulseModulePolicies[moduleID]
+			if !ok {
+				continue
+			}
+			if policy.Required {
+				enabledAny = true
+				break
+			}
+			enabled, blockedBy, err := h.pulseModuleEnabledForUser(userID, moduleID)
+			if err != nil {
+				return e.InternalServerError("Failed to load module state.", err)
+			}
+			if enabled {
+				enabledAny = true
+				break
+			}
+			lastModuleID = moduleID
+			lastModuleName = policy.Name
+			_ = blockedBy
+		}
+		if enabledAny {
+			return e.Next()
+		}
+		return e.JSON(http.StatusServiceUnavailable, map[string]any{
+			"code":      "module_disabled",
+			"module_id": lastModuleID,
+			"module":    lastModuleName,
+			"message":   lastModuleName + "已关闭，当前接口暂不可用。",
+		})
+	}
+}
+
 func (h *Hub) pulseModuleEnabledForUser(userID string, moduleID string) (bool, []string, error) {
 	return h.pulseModuleEnabledForUserWithApp(h.App, userID, moduleID)
 }
