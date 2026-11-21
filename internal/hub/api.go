@@ -194,6 +194,7 @@ func (h *Hub) registerApiRouteGroup(se *core.ServeEvent, prefix string) error {
 	apiAuth.POST("/backups/{key}/preflight", h.preflightPortableBackup).BindFunc(requireAdminRole).BindFunc(maintenanceModule)
 	apiAuth.GET("/backups/{key}", h.downloadBackup).BindFunc(requireAdminRole).BindFunc(maintenanceModule)
 	apiAuth.DELETE("/backups/{key}", h.deleteBackup).BindFunc(requireAdminRole).BindFunc(maintenanceModule)
+	apiAuth.POST("/maintenance/clear-monitoring-data", h.clearMonitoringData).BindFunc(requireAdminRole).BindFunc(maintenanceModule)
 	apiAuth.POST("/backups/{key}/restore", h.restoreBackup).BindFunc(requireAdminRole).BindFunc(maintenanceModule)
 	apiAuth.GET("/backups/tasks/{id}", h.getPortableRestoreTask).BindFunc(requireAdminRole).BindFunc(maintenanceModule)
 	// daily scheduled backup config / status / manual run / external files

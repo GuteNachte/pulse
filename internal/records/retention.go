@@ -126,3 +126,59 @@ func (rm *RecordManager) deleteMonitorRecordsOlderThan(table string, cutoff time
 		}
 	}
 }
+
+// ClearAllMonitoringData deletes every monitoring-history record from the
+// monitored-target tables (PBL-016 高级设置「清理全部监控数据」). It keeps assets,
+// users, settings, machine connection data and operation_audit untouched —
+// only the same history tables the daily retention job trims are emptied,
+// without any age cutoff. Returns the per-table deleted row counts.
+func (rm *RecordManager) ClearAllMonitoringData() (map[string]int64, error) {
+	deletedCounts := make(map[string]int64, len(monitorRetentionCollections))
+	var errs []error
+	for _, collection := range monitorRetentionCollections {
+		if _, err := rm.app.FindCollectionByNameOrId(collection.table); err != nil {
+			// The collection may not exist in databases migrated from very
+			// old versions; nothing to clean up for it.
+			deletedCounts[collection.logKey] = 0
+			continue
+		}
+		deleted, err := rm.deleteAllMonitorRecords(collection.table)
+		deletedCounts[collection.logKey] = deleted
+		if err != nil {
+			slog.Error("Monitor purge batch delete failed, remaining records are kept",
+				"table", collection.table,
+				"deleted_before_failure", deleted,
+				"err", err,
+			)
+			errs = append(errs, fmt.Errorf("monitor purge failed for %s: %w", collection.table, err))
+		}
+	}
+	return deletedCounts, errors.Join(errs...)
+}
+
+// deleteAllMonitorRecords deletes every row of the given table in batches,
+// returning the total number of deleted rows.
+func (rm *RecordManager) deleteAllMonitorRecords(table string) (int64, error) {
+	var total int64
+	query := fmt.Sprintf(
+		"DELETE FROM %s WHERE id IN (SELECT id FROM %s LIMIT {:limit})",
+		table,
+		table,
+	)
+	for {
+		result, err := rm.app.DB().NewQuery(query).Bind(dbx.Params{
+			"limit": monitorRetentionBatchSize,
+		}).Execute()
+		if err != nil {
+			return total, err
+		}
+		affected, err := result.RowsAffected()
+		if err != nil {
+			return total, err
+		}
+		total += affected
+		if affected < monitorRetentionBatchSize {
+			return total, nil
+		}
+	}
+}

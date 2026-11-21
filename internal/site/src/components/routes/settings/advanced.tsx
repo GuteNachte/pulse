@@ -16,6 +16,11 @@ import { formatDateTime } from "@/lib/utils"
 import { prependBasePath } from "@/components/router"
 import { SettingsPageHeader } from "./components/page-header"
 import { SettingsSection, SettingsSectionStack } from "./components/section"
+import {
+	formatClearMonitoringCounts,
+	nextClearMonitoringPhase,
+	type ClearMonitoringPhase,
+} from "./clear-monitoring-data"
 
 type DeepHealthCronTask = {
 	name: string
@@ -118,6 +123,7 @@ export default function Advanced() {
 								</div>
 							</div>
 						</a>
+						<ClearMonitoringDataSection />
 					</div>
 				</SettingsSection>
 			</SettingsSectionStack>
@@ -127,6 +133,99 @@ export default function Advanced() {
 
 function fetchDeepHealth() {
 	return pb.send<DeepHealthReport>("/api/pulse/health/deep", { requestKey: null })
+}
+
+// ClearMonitoringDataSection 高级设置「清理全部监控数据」（PBL-016）：
+// 管理员专用两步确认——第一步展示完整风险说明，第二步确认后调用 Hub 清理接口；
+// 完成后按类别显示删除数量，失败只提示统一中文消息（详细原因在 Hub 日志）。
+function ClearMonitoringDataSection() {
+	const [phase, setPhase] = useState<ClearMonitoringPhase>("idle")
+	const [counts, setCounts] = useState<Record<string, number> | null>(null)
+
+	const runClear = useCallback(async () => {
+		setPhase("running")
+		try {
+			const res = await pb.send<{ counts: Record<string, number> }>("/api/pulse/maintenance/clear-monitoring-data", {
+				method: "POST",
+				requestKey: null,
+			})
+			setCounts(res.counts ?? {})
+			setPhase(nextClearMonitoringPhase("running", "complete"))
+		} catch {
+			setPhase(nextClearMonitoringPhase("running", "fail"))
+		}
+	}, [])
+
+	return (
+		<div className="rounded-lg border border-destructive/30 bg-card p-3">
+			<div className="flex min-w-0 items-start gap-3">
+				<div className="grid size-10 shrink-0 place-items-center rounded-md border border-destructive/30 bg-surface-soft text-destructive">
+					<AlertTriangleIcon className="size-4" />
+				</div>
+				<div className="min-w-0 flex-1">
+					<div className="font-semibold text-foreground">清理全部监控数据</div>
+					<p className="mt-1 text-pretty text-sm leading-relaxed text-muted-foreground">
+						一次性删除所有机器的监控指标、采集明细、告警与恢复记录等全部监控历史。资产资料、用户账号、网页设置、机器连接配置和操作审计不受影响；不可恢复，也不创建额外备份。清理完成后所有监控从当前时间重新开始记录。
+					</p>
+					{phase === "confirm" && (
+						<div className="mt-3 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm leading-relaxed text-foreground">
+							<div className="font-semibold">将删除的内容（不可恢复）：</div>
+							<ul className="mt-1 list-disc pl-5 text-muted-foreground">
+								<li>所有机器的监控指标与采集明细</li>
+								<li>容器指标历史</li>
+								<li>网站监控检查历史</li>
+								<li>全部告警与恢复记录</li>
+							</ul>
+							<div className="mt-2 text-muted-foreground">保留：资产资料、用户账号、权限、网页设置、机器连接配置和操作审计。</div>
+						</div>
+					)}
+					{phase === "done" && counts && (
+						<div className="mt-3 rounded-md border border-border/70 bg-surface-soft p-3 text-sm leading-relaxed text-foreground">
+							<div className="font-semibold">清理完成。已删除：</div>
+							<ul className="mt-1 list-disc pl-5 text-muted-foreground">
+								{formatClearMonitoringCounts(counts).map((line) => (
+									<li key={line}>{line}</li>
+								))}
+							</ul>
+							<div className="mt-2 text-muted-foreground">所有监控将从当前时间重新开始记录。</div>
+						</div>
+					)}
+					{phase === "error" && (
+						<div className="mt-3 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-foreground">
+							监控数据清理失败，详细原因已写入系统日志。
+						</div>
+					)}
+					<div className="mt-3 flex flex-wrap items-center gap-2">
+						{phase === "idle" && (
+							<Button variant="destructive" onClick={() => setPhase(nextClearMonitoringPhase(phase, "start"))}>
+								清理全部监控数据
+							</Button>
+						)}
+						{phase === "confirm" && (
+							<>
+								<Button variant="destructive" onClick={runClear}>
+									确认清理全部监控数据
+								</Button>
+								<Button variant="outline" onClick={() => setPhase(nextClearMonitoringPhase(phase, "cancel"))}>
+									取消
+								</Button>
+							</>
+						)}
+						{phase === "running" && (
+							<Button variant="destructive" disabled>
+								正在清理…
+							</Button>
+						)}
+						{(phase === "done" || phase === "error") && (
+							<Button variant="outline" onClick={() => setPhase("idle")}>
+								{phase === "error" ? "返回重试" : "关闭"}
+							</Button>
+						)}
+					</div>
+				</div>
+			</div>
+		</div>
+	)
 }
 
 // DeepHealthBody 展示 Hub 深度健康快照：定时任务心跳、数据库写入探针、
