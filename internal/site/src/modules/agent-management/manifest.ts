@@ -7,7 +7,7 @@ export const agentManagementModule: PulseModuleManifest = {
 	description: "管理 Agent 配对码、安装模板、版本仓库、安装命令和 Agent 更新。",
 	version: "1.0.6",
 	category: "接入",
-	defaultEnabled: true,
+	defaultEnabled: false,
 	required: false,
 	dependencies: ["foundation"],
 	routes: ["/settings/agent"],

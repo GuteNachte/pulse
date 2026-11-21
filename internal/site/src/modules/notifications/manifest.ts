@@ -7,7 +7,7 @@ export const notificationsModule: PulseModuleManifest = {
 	description: "管理通知通道、发送诊断、失败记录和告警触达状态。",
 	version: "1.0.6",
 	category: "告警",
-	defaultEnabled: true,
+	defaultEnabled: false,
 	required: false,
 	dependencies: ["alerts"],
 	routes: ["/notifications", "/settings/notifications"],

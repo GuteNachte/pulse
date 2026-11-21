@@ -7,7 +7,7 @@ export const websiteMonitoringModule: PulseModuleManifest = {
 	description: "基于资产中心的互联网服务主档，检测网站、API、中转站和管理后台的内外网可用性、历史记录和状态。",
 	version: "1.0.6",
 	category: "监控",
-	defaultEnabled: true,
+	defaultEnabled: false,
 	required: false,
 	dependencies: ["asset-center"],
 	routes: ["/websites"],

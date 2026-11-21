@@ -7,7 +7,7 @@ export const smarthomeModule: PulseModuleManifest = {
 	description: "基于资产中心查看智能家居网关、灯具、插座、传感器、门锁和扫地机器人等设备档案。",
 	version: "1.0.6",
 	category: "资产",
-	defaultEnabled: true,
+	defaultEnabled: false,
 	required: false,
 	dependencies: ["asset-center"],
 	routes: ["/smarthome"],

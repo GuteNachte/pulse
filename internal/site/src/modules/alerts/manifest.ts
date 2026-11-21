@@ -7,7 +7,7 @@ export const alertsModule: PulseModuleManifest = {
 	description: "告警规则、当前告警、历史告警、通知触发和失败诊断。",
 	version: "1.0.6",
 	category: "告警",
-	defaultEnabled: true,
+	defaultEnabled: false,
 	required: false,
 	dependencies: ["client-monitoring"],
 	routes: ["/alerts"],

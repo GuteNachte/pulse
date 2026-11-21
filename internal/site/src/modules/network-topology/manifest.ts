@@ -7,7 +7,7 @@ export const networkTopologyModule: PulseModuleManifest = {
 	description: "基于资产中心的家庭网与科技网拓扑、真实接口关系、首页只读总览和独立拓扑编辑页。",
 	version: "1.0.6",
 	category: "资产",
-	defaultEnabled: true,
+	defaultEnabled: false,
 	required: false,
 	dependencies: ["asset-center"],
 	routes: ["/network/home", "/network/technology", "/network/edit", "/"],

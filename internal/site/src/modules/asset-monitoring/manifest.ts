@@ -7,7 +7,7 @@ export const assetMonitoringModule: PulseModuleManifest = {
 	description: "从资产中心统一接入和管理主机 Agent、网站 HTTP 监控，展示六态监控状态和完整体检详情。",
 	version: "1.0.6",
 	category: "监控",
-	defaultEnabled: true,
+	defaultEnabled: false,
 	required: false,
 	dependencies: ["asset-center"],
 	routes: ["/monitoring"],

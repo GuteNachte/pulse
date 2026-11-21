@@ -7,7 +7,7 @@ export const clientMonitoringModule: PulseModuleManifest = {
 	description: "从资产中心选择需要接入的机器，管理 Agent 配对、机器详情、容器、S.M.A.R.T.、硬件指标和实时状态。",
 	version: "1.0.6",
 	category: "监控",
-	defaultEnabled: true,
+	defaultEnabled: false,
 	required: false,
 	dependencies: ["asset-center", "agent-management"],
 	routes: ["/system/:id", "/containers", "/smart"],
