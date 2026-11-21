@@ -239,10 +239,8 @@ Assert-PatternSet $failures @(
     @{ Path = "docs\local-dev-runbook.md"; Pattern = "image:\s*[^\s]+/pulse-hub:$escapedVersion"; Label = "Local runbook deploy pulse-hub image" },
     @{ Path = "docs\local-dev-runbook.md"; Pattern = "image:\s*[^\s]+/pulse-agent:$escapedVersion"; Label = "Local runbook deploy pulse-agent image" },
     @{ Path = "docs\local-dev-runbook.md"; Pattern = "check-version-consistency\.ps1 -Version $escapedVersion"; Label = "Local runbook version check command" },
-    @{ Path = "docs\local-dev-runbook.md"; Pattern = "publish-release-v1\.ps1 -Version $escapedVersion"; Label = "Local runbook release command" },
-    @{ Path = "docs\local-dev-runbook.md"; Pattern = "verify-release-v1\.ps1 -Version $escapedVersion"; Label = "Local runbook release verification command" },
-    @{ Path = "docs\release-deployment-runbook.md"; Pattern = "publish-release-v1\.ps1 -Version $escapedVersion"; Label = "Release deployment runbook release command" },
-    @{ Path = "docs\release-deployment-runbook.md"; Pattern = "verify-release-v1\.ps1 -Version $escapedVersion"; Label = "Release deployment runbook verification command" },
+    @{ Path = "docs\local-dev-runbook.md"; Pattern = "release\.ps1 -Version $escapedVersion"; Label = "Local runbook release wizard command" },
+    @{ Path = "docs\release-deployment-runbook.md"; Pattern = "release\.ps1 -Version $escapedVersion"; Label = "Release deployment runbook release wizard command" },
     @{ Path = "docs\release-deployment-runbook.md"; Pattern = "pulse-hub:$escapedVersion"; Label = "Release deployment runbook Hub image" },
     @{ Path = "docs\release-deployment-runbook.md"; Pattern = "pulse-agent:$escapedVersion"; Label = "Release deployment runbook Agent image" },
     @{ Path = "docs\release-deployment-runbook.md"; Pattern = "versionName.*$escapedVersion"; Label = "Release deployment runbook Android versionName" }
