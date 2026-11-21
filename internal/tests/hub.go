@@ -56,6 +56,12 @@ func NewTestHubWithConfig(config core.BaseAppConfig) (*TestHub, error) {
 
 	hub := hub.NewHub(testApp)
 
+	// 测试环境模拟「存量安装」：所有可选模块显式开启（PBL-006 起默认值为关，
+	// 真实存量安装由迁移固化现状，这里等价地显式写记录），个别用例自行关闭。
+	if err := enableAllModulesForTests(testApp); err != nil {
+		return nil, err
+	}
+
 	t := &TestHub{
 		App:     testApp,
 		TestApp: testApp,
@@ -63,6 +69,50 @@ func NewTestHubWithConfig(config core.BaseAppConfig) (*TestHub, error) {
 	}
 
 	return t, nil
+}
+
+// enableAllModulesForTests 为全部模块写入显式开启记录，让测试环境的模块门禁
+// 与 PBL-006 之前的默认行为一致。
+func enableAllModulesForTests(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId("module_settings")
+	if err != nil {
+		return err
+	}
+	optional := []string{
+		"smarthome",
+		"asset-monitoring",
+		"client-monitoring",
+		"website-monitoring",
+		"asset-presence",
+		"network-topology",
+		"alerts",
+		"notifications",
+		"agent-management",
+	}
+	for _, moduleID := range optional {
+		existing, err := app.FindRecordsByFilter(
+			"module_settings",
+			"user = '' && module_id = {:module}",
+			"module_id",
+			1,
+			0,
+			map[string]any{"module": moduleID},
+		)
+		if err != nil {
+			return err
+		}
+		if len(existing) > 0 {
+			continue
+		}
+		record := core.NewRecord(collection)
+		record.Set("user", "")
+		record.Set("module_id", moduleID)
+		record.Set("enabled", true)
+		if err := app.Save(record); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // Helper function to create a test user for config tests

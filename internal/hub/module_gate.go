@@ -271,12 +271,13 @@ func (h *Hub) pulseModuleEnabledForUserWithApp(app core.App, userID string, modu
 	for id, item := range pulseModulePolicies {
 		enabled[id] = item.Default || item.Required
 	}
-	for _, record := range userRecords {
+	// 应用顺序：全局记录先、用户记录后——用户级的显式设置优先于全局设置。
+	for _, record := range globalRecords {
 		if _, exists := enabled[record.GetString("module_id")]; exists {
 			enabled[record.GetString("module_id")] = record.GetBool("enabled")
 		}
 	}
-	for _, record := range globalRecords {
+	for _, record := range userRecords {
 		if _, exists := enabled[record.GetString("module_id")]; exists {
 			enabled[record.GetString("module_id")] = record.GetBool("enabled")
 		}
