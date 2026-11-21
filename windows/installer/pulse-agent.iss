@@ -197,8 +197,19 @@ end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
-  if CurStep = ssDone then
+  if CurStep = ssDone then begin
     InstallSucceeded := True;
+    { Successful transactions must not pile up rollback backups: the new
+      binaries are in place and verified by the service being started,
+      so this install's rollback copy is deleted immediately. Backups left
+      by earlier failed transactions are intentionally kept for diagnosis. }
+    if RollbackPrepared and (RollbackDir <> '') then begin
+      if DelTree(RollbackDir, True, True, True) then
+        Log('Successful install: this transaction rollback backup deleted: ' + RollbackDir)
+      else
+        Log('Warning: could not delete rollback backup: ' + RollbackDir);
+    end;
+  end;
 end;
 
 #include "service-recovery.iss"
