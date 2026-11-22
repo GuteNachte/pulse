@@ -62,9 +62,9 @@
 | Lint/格式化 | Biome | 2.5.1 | `server/site/package.json:76` |
 | 前端测试 | 无测试框架，`node --experimental-strip-types` 逐文件运行 | — | `server/site/package.json:21-30` |
 | E2E | Playwright | ^1.61.1 | `server/site/package.json:87`；`server/site/playwright.config.ts` |
-| 桌面配置工具 | Wails（windows/agent-config，独立 go.mod） | 待确认（wails.json 未读出版本号） | `windows/agent-config/wails.json` |
+| 桌面配置工具 | Wails（desktop/agent-config，独立 go.mod） | 待确认（wails.json 未读出版本号） | `desktop/agent-config/wails.json` |
 | .NET 辅助 | LibreHardwareMonitor 封装（agent/lhm/pulse_lhm.csproj，C#） | 待确认 | `Makefile:75-84` |
-| 安装器 | Inno Setup（.iss 脚本 ×4） | — | `windows/installer/pulse-agent.iss` 等 |
+| 安装器 | Inno Setup（.iss 脚本 ×4） | — | `desktop/installer/pulse-agent.iss` 等 |
 | 包管理器 | npm（前端）、go mod（后端）、dotnet（LHM） | — | `server/site/package-lock.json`、`go.sum`、`Makefile` |
 | 构建编排 | GNU Make | — | `Makefile` |
 | CI | GitHub Actions：quality.yml（Go + Web 双 job）、vulncheck.yml、inactivity-actions.yml | Go 1.26.x / Node 22 | `.github/workflows/quality.yml:22,48` |
@@ -97,12 +97,12 @@
 
 | 类别 | 位置 |
 |---|---|
-| 源码主目录 | `agent/`、`server/`（后端）；`server/site/src/`（前端）；`windows/agent-config/`（桌面） |
+| 源码主目录 | `agent/`、`server/`（后端）；`server/site/src/`（前端）；`desktop/agent-config/`（桌面） |
 | 测试目录 | 与源码同目录内嵌（`*_test.go` 137 个、`*.test.ts` 78 个）+ `server/site/e2e/` + `agent/test-data/` + `ops/scripts/test-*.ps1`（14 个） |
 | 配置目录 | 无独立 config 目录：构建配置在根 `Makefile`、`server/site/*.config.ts`、`server/site/biome.json`、`server/site/tsconfig*.json`；CI 在 `.github/workflows/`；模块契约在 `docs/module-contract.json` |
 | 文档目录 | `docs/`（主）+ 根 `readme.md`/`SECURITY.md` |
 | 脚本/工具目录 | `ops/scripts/`；`agent/tools/fetchsmartctl/`；根 `Start-Pulse-Dev.cmd` |
-| 部署/CI 目录 | `server/dockerfile_hub`、`server/dockerfile_agent*`（×4 变体）；`ops/docker/`（4 组 compose）；`.github/workflows/`；`windows/installer/` |
+| 部署/CI 目录 | `server/dockerfile_hub`、`server/dockerfile_agent*`（×4 变体）；`ops/docker/`（4 组 compose）；`.github/workflows/`；`desktop/installer/` |
 | 产物目录 | `build/`、`server/site/dist/`（构建时生成）、`pulse_data/`（运行时数据）、根 `hub.exe`（本地遗留） |
 
 ---
@@ -117,7 +117,7 @@
 | Agent 主程序 | `server/cmd/agent/agent.go` | `main()` 在 174 行；pflag 解析 `--url/--token/--code/--data-dir`（46-49 行），转写为 `HUB_URL`/`TOKEN`/`DATA_DIR` 环境变量（105-116 行）；子命令 `pair`/`update`/`fingerprint`/`health`（69-103 行） |
 | 前端入口 | `server/site/index.html` → `server/site/src/main.tsx`（366 行） | Vite 标准；路由表在 `server/site/src/components/router.tsx` |
 | Agent 核心对象 | `agent/agent.go` | `NewAgent()` 装配全部采集管理器；`Start()` 启动 WebSocket 连接管理器 |
-| Windows 配置 GUI | `windows/agent-config/main.go` | Wails 应用，独立 go.mod，不在主 module 内 |
+| Windows 配置 GUI | `desktop/agent-config/main.go` | Wails 应用，独立 go.mod，不在主 module 内 |
 | 构建期工具 | `agent/tools/fetchsmartctl/main.go` | `go generate -run fetchsmartctl` 下载 smartctl.exe（`Makefile:87-90`） |
 
 ### 4.2 命令清单（全部有出处）
@@ -392,7 +392,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ops\scripts\check-version-co
 - **迁移的「建了又删」churn**：`remove_*` 系列迁移有 8 个（quiet_hours、systemd_services、wol_configs、software_launch_command、agent_auto_update、host_port、agent_release_recommended、legacy linux update capability），说明早期 schema 决策反复；读迁移链时要跳过这些墓碑。
 - **`server/dockerfile_*` 五个无扩展名 Dockerfile 放在 `server/` 里**：非主流布局（构建脚本按路径引用，功能正常但容易被治理工具忽略）。
 - **前端 pocketbase JS SDK ^0.28.1 与服务端 PocketBase v0.40.4 的版本关系**：两者版本线不同属正常现象，但 SDK 落后服务端大版本的兼容面（如新集合规则语法）值得在风险日专项核对——待确认。
-- **`windows/agent-config` 是独立 go.mod 的 Wails 工程**：不参与根 module 构建，`go test ./...` 覆盖不到它，容易成为测试盲区。
+- **`desktop/agent-config` 是独立 go.mod 的 Wails 工程**：不参与根 module 构建，`go test ./...` 覆盖不到它，容易成为测试盲区。
 - **测试声明与实际能力**：`package.json` 声明了 `test:asset-media-crop` 等脚本但 `test` 主命令未串联全部（如 asset-media-crop 不在 `test` 链里），存在「测试写了但没进默认门」的情况。
 
 ---

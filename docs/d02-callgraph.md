@@ -132,7 +132,7 @@ graph TD
 | Agent | `server/cmd/agent/agent.go:174` main | `agent`（NewAgent）、`agent/health`、`pulse` 根包 |
 | 构建期 | `agent/tools/fetchsmartctl/main.go` | 无内部依赖（go generate 下载 smartctl.exe） |
 | Web | `server/site/src/main.tsx`（366 行） | 16 个 lazy 页面（components/routes + modules/asset-center + modules/smarthome）、`components/router` |
-| 桌面 | `windows/agent-config/main.go` | **独立 go.mod，不在主 module 依赖图内**（`go list ./...` 覆盖不到，测试盲区，Day 1 已标记） |
+| 桌面 | `desktop/agent-config/main.go` | **独立 go.mod，不在主 module 依赖图内**（`go list ./...` 覆盖不到，测试盲区，Day 1 已标记） |
 
 ### 2.5 叶子模块（不依赖其他业务模块）
 
@@ -237,7 +237,7 @@ graph TD
 | `agent/tools/fetchsmartctl` | — | —（go generate 构建期入口） |
 | `server/tests` | — | server/hub（仅测试文件） |
 
-> 未计入：`windows/agent-config`（独立 go.mod 的 Wails 工程，不参与主 module 构建，是测试盲区）；`agent/lhm`（C# 工程，无 Go 文件）。
+> 未计入：`desktop/agent-config`（独立 go.mod 的 Wails 工程，不参与主 module 构建，是测试盲区）；`agent/lhm`（C# 工程，无 Go 文件）。
 
 ### A.2 前端组级矩阵（`server/site/src`，428 个 ts/tsx，含 `@/` 别名与动态 import）
 
