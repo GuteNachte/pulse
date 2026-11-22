@@ -137,19 +137,15 @@ export default function SettingsShell() {
 	}
 
 	return (
-		<div className="mb-14">
-			<div className="grid pulse-card-gap lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start">
-				<aside className="min-w-0 self-start overflow-visible rounded-lg border border-border/70 bg-card p-2 shadow-none lg:sticky lg:top-3">
-					<SidebarNav items={visibleItems} activeKey={activeKey} />
-				</aside>
-				<div className="min-w-0">
-					<div className="w-full">
-						<Suspense fallback={<LoadingState title="正在加载设置" description="正在读取当前设置页" />}>
-							<SettingsPageProvider embedded={false}>
-								{renderSettingsPage(activeKey, userSettings)}
-							</SettingsPageProvider>
-						</Suspense>
-					</div>
+		<div className="mb-14 lg:mb-0 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-5 lg:overflow-hidden">
+			<aside className="min-w-0 overflow-visible rounded-lg border border-border/70 bg-card p-2 shadow-none lg:h-full lg:overflow-y-auto">
+				<SidebarNav items={visibleItems} activeKey={activeKey} />
+			</aside>
+			<div className="min-w-0 lg:h-full lg:overflow-y-auto">
+				<div className="w-full">
+					<Suspense fallback={<LoadingState title="正在加载设置" description="正在读取当前设置页" />}>
+						<SettingsPageProvider embedded={false}>{renderSettingsPage(activeKey, userSettings)}</SettingsPageProvider>
+					</Suspense>
 				</div>
 			</div>
 		</div>
