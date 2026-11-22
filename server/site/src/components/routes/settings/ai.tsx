@@ -338,6 +338,7 @@ export default function AISettings() {
 							) : (
 								<Input
 									id="agnes-base-url"
+									autoComplete="off"
 									value={form.baseUrl}
 									onChange={(event) => setForm((current) => ({ ...current, baseUrl: event.target.value }))}
 									placeholder="https://your-provider.example.com/v1"
@@ -370,6 +371,7 @@ export default function AISettings() {
 							<Input
 								id="agnes-api-key"
 								type="password"
+								autoComplete="new-password"
 								value={form.apiKey}
 								placeholder={keyConfigured ? "已配置，留空保持不变" : "未配置"}
 								onChange={(event) => setForm((current) => ({ ...current, apiKey: event.target.value }))}
