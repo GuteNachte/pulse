@@ -1,7 +1,7 @@
 param(
     [string]$Version = "1.0.9",
     [string]$BuildDir = "build/releases/agent",
-    [string]$DataDir = "pulse_data",
+    [string]$DataDir = "data\pulse_data",
     [string]$LinuxImage = "",
     [switch]$SkipLinuxImageBuild,
     [switch]$SkipPush,
@@ -129,5 +129,6 @@ if (-not $SkipPush) {
 
 Prune-AgentReleaseDirectory -Root (Join-Path $repoRoot $BuildDir) -Limit 2
 Prune-AgentReleaseDirectory -Root (Join-Path $repoRoot (Join-Path $DataDir "agent-releases")) -Limit 2
+
 
 

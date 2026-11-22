@@ -3,7 +3,7 @@ param(
     [string]$HubImage = "",
     [string]$LinuxAgentImage = "",
     [string]$BuildDir = "build/releases/agent",
-    [string]$DataDir = "pulse_data",
+    [string]$DataDir = "data\pulse_data",
     [string]$HubUrl = "",
     [switch]$SkipRegistry,
     [switch]$SkipAgentArtifacts,
@@ -198,4 +198,5 @@ if ($failures.Count -gt 0) {
 
 Write-Host ""
 Write-Host "Release verification passed for $Version."
+
 

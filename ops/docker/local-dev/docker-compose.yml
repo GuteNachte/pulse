@@ -10,3 +10,4 @@ services:
     command: ["serve", "--dir=/pulse_data", "--http=0.0.0.0:8090"]
 
 
+

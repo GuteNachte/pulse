@@ -1,5 +1,5 @@
 param(
-    [string]$DataDir = "pulse_data",
+    [string]$DataDir = "data\pulse_data",
     [int]$HubPort = 8090,
     [string]$HubVersion = "",
     [switch]$Stop,
@@ -174,6 +174,7 @@ Write-Step "Ready: http://localhost:$HubPort (production build, no Vite)"
 Write-Step "Stop with: powershell -NoProfile -ExecutionPolicy Bypass -File ops/scripts/run-hub-preview.ps1 -Stop"
 Write-Step "Back to development: run Start-Pulse-Dev.cmd"
 Start-Process "http://localhost:$HubPort"
+
 
 
 

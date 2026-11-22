@@ -1,5 +1,5 @@
 param(
-    [string]$DataDir = "pulse_data",
+    [string]$DataDir = "data\pulse_data",
     [int]$HubPort = 8090,
     [int]$VitePort = 5173,
     [string]$HubVersion = "1.0.9",
@@ -425,6 +425,7 @@ do {
         }
     }
 } while ($true)
+
 
 
 

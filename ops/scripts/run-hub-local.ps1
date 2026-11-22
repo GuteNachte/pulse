@@ -1,7 +1,7 @@
 param(
     [string]$Image = "pulse-hub:1.0.9",
     [string]$ContainerName = "pulse-hub",
-    [string]$DataDir = "pulse_data",
+    [string]$DataDir = "data\pulse_data",
     [int]$Port = 8090,
     [string]$HubVersion = "1.0.9",
     [switch]$HostCheck,
@@ -202,6 +202,7 @@ if ($health.StatusCode -ne 200) {
 
 docker ps --filter "name=$ContainerName" --format "table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}\t{{.Names}}"
 Write-Step "Ready: http://127.0.0.1:$Port"
+
 
 
 
