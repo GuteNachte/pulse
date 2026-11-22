@@ -13,8 +13,8 @@ import (
 	"gutenacht.site/pulse/agent/battery"
 	"gutenacht.site/pulse/agent/utils"
 	"gutenacht.site/pulse/agent/zfs"
-	"gutenacht.site/pulse/internal/entities/container"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/container"
+	"gutenacht.site/pulse/server/entities/system"
 
 	"github.com/shirou/gopsutil/v4/cpu"
 	"github.com/shirou/gopsutil/v4/host"
@@ -308,3 +308,4 @@ func getOsPrettyName() (string, error) {
 
 	return "", errors.New("pretty name not found")
 }
+

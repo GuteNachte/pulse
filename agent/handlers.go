@@ -7,8 +7,8 @@ import (
 	"time"
 
 	"github.com/fxamacker/cbor/v2"
-	"gutenacht.site/pulse/internal/common"
-	"gutenacht.site/pulse/internal/entities/smart"
+	"gutenacht.site/pulse/server/common"
+	"gutenacht.site/pulse/server/entities/smart"
 
 	"log/slog"
 )
@@ -283,3 +283,4 @@ func (h *RunOperationHandler) Handle(hctx *HandlerContext) error {
 		}, hctx.RequestID)
 	}
 }
+

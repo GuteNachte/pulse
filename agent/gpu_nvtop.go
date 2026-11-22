@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 type nvtopSnapshot struct {
@@ -152,3 +152,4 @@ func (gm *GPUManager) startNvtopCollector(interval string, onFailure func()) {
 		}
 	}()
 }
+

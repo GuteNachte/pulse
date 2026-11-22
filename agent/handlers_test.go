@@ -7,7 +7,7 @@ import (
 
 	"github.com/fxamacker/cbor/v2"
 	"github.com/stretchr/testify/assert"
-	"gutenacht.site/pulse/internal/common"
+	"gutenacht.site/pulse/server/common"
 )
 
 // MockHandler for testing
@@ -109,3 +109,4 @@ func TestCheckFingerprintHandler(t *testing.T) {
 		assert.Error(t, err)
 	})
 }
+

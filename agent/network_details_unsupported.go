@@ -2,7 +2,7 @@
 
 package agent
 
-import "gutenacht.site/pulse/internal/entities/system"
+import "gutenacht.site/pulse/server/entities/system"
 
 func detectNetworkInterfaceDetails(valid map[string]struct{}) []system.NetworkInterfaceDetails {
 	return nil
@@ -11,3 +11,4 @@ func detectNetworkInterfaceDetails(valid map[string]struct{}) []system.NetworkIn
 func physicalNetworkInterfaces() map[string]struct{} {
 	return nil
 }
+

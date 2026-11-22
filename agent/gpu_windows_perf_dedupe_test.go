@@ -3,7 +3,7 @@ package agent
 import (
 	"testing"
 
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 // 2026-10-24 一台 Windows 台式机复现：NVML（nvml0「GeForce RTX 4080」）与 Windows 性能采集
@@ -50,3 +50,4 @@ func TestSuppressWindowsPerfDuplicatesKeepsDifferentGPUs(t *testing.T) {
 		t.Fatalf("应保留两条，实际 %d", len(gm.GpuDataMap))
 	}
 }
+

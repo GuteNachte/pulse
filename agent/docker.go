@@ -23,8 +23,8 @@ import (
 
 	"gutenacht.site/pulse/agent/deltatracker"
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/container"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/container"
+	"gutenacht.site/pulse/server/entities/system"
 
 	"github.com/blang/semver"
 )
@@ -1368,3 +1368,4 @@ func runtimeNameFromVersion(serverHeader string, versionInfo *dockerVersionRespo
 	}
 	return "Docker"
 }
+

@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 func TestRefreshMemoryModuleDetailsMarksDirtyWhenDetailsChange(t *testing.T) {
@@ -64,3 +64,4 @@ func TestCleanMemoryText(t *testing.T) {
 	assert.Equal(t, "", cleanMemoryText("Unknown"))
 	assert.Equal(t, "", cleanMemoryText("Not Specified"))
 }
+

@@ -13,7 +13,7 @@ import (
 	"time"
 
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -2123,3 +2123,4 @@ echo "189  187      412  67  1.80  2.45   1950    823   8.50    2   1    15.00  
 	require.Contains(t, argsStr, "-s ")
 	require.Contains(t, argsStr, "-l")
 }
+

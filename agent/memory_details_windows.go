@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 type windowsPhysicalMemoryRow struct {
@@ -107,3 +107,4 @@ func windowsMemoryTypeName(smbusType uint64, memoryType uint64) string {
 	}
 	return ""
 }
+

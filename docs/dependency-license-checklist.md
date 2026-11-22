@@ -4,7 +4,7 @@
 
 ## 当前范围
 
-- Web：`internal/site/package.json`、`internal/site/package-lock.json`
+- Web：`server/site/package.json`、`server/site/package-lock.json`
 - Hub / Agent：`go.mod`、`go.sum`
 - 随安装包提供的采集组件：`supplemental/licenses/LibreHardwareMonitor`、`supplemental/licenses/smartmontools`
 - 基础运行时：PocketBase `v0.39.4`、PocketBase JS SDK `0.27.0`
@@ -33,7 +33,7 @@
 ### 每月一次和发布前
 
 ```powershell
-npm.cmd --prefix internal/site audit --omit=dev
+npm.cmd --prefix server/site audit --omit=dev
 $env:GOMODCACHE = Join-Path $env:TEMP 'pulse-go-modcache'
 $env:GOPATH = Join-Path $env:TEMP 'pulse-go-path'
 go mod verify

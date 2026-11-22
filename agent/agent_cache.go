@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 type systemDataCache struct {
@@ -93,3 +93,4 @@ func (c *systemDataCache) Set(data *system.CombinedData, cacheKey string) {
 	node.data = data
 	node.lastUpdate = time.Now()
 }
+

@@ -31,7 +31,7 @@ function New-PackageFixture {
     $fixtureRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("pulse-package-test-" + [guid]::NewGuid().ToString("N"))
     foreach ($relativePath in @(
         "build\releases\agent\$version\pulse-agent_windows_amd64.exe",
-        "internal\site\android\app\build\outputs\apk\debug\app-debug.apk",
+        "server\site\android\app\build\outputs\apk\debug\app-debug.apk",
         "supplemental\docker\hub\docker-compose.yml",
         "supplemental\docker\agent\docker-compose.yml",
         "LICENSE",
@@ -132,3 +132,4 @@ try {
         Remove-Item -LiteralPath $fixtureRoot -Recurse -Force
     }
 }
+

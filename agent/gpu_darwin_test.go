@@ -7,7 +7,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 func TestParsePowermetricsData(t *testing.T) {
@@ -79,3 +79,4 @@ func TestParseMacmonLine(t *testing.T) {
 	assert.InDelta(t, 29.445, g0.Temperature, 0.01)
 	assert.Equal(t, 1.0, g0.Count)
 }
+

@@ -28,20 +28,20 @@
 本地演示构建：
 
 ```powershell
-npm.cmd --prefix internal/site run build:demo
+npm.cmd --prefix server/site run build:demo
 ```
 
 本地完整路由验证：
 
 ```powershell
-npm.cmd --prefix internal/site run test:e2e:demo
+npm.cmd --prefix server/site run test:e2e:demo
 ```
 
 远程部署验证：
 
 ```powershell
 $env:PULSE_DEMO_BASE_URL = "https://pulse-demo-gute-nacht.vercel.app"
-Push-Location internal/site
+Push-Location server/site
 npx.cmd playwright test e2e/demo-site.spec.ts --config=playwright.demo.config.ts
 Pop-Location
 Remove-Item Env:PULSE_DEMO_BASE_URL
@@ -50,7 +50,7 @@ Remove-Item Env:PULSE_DEMO_BASE_URL
 生成截图并执行隐私审计：
 
 ```powershell
-npm.cmd --prefix internal/site run test:demo:screenshots
+npm.cmd --prefix server/site run test:demo:screenshots
 pwsh -NoProfile -File supplemental/scripts/verify-demo-artifacts.ps1
 ```
 

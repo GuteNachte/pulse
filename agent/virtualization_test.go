@@ -3,7 +3,7 @@ package agent
 import (
 	"testing"
 
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 func TestClassifyVirtualizationText(t *testing.T) {
@@ -68,3 +68,4 @@ func TestParseVirtualBoxVMLine(t *testing.T) {
 		t.Fatalf("expected parsed id, got %q", id)
 	}
 }
+

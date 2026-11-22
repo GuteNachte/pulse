@@ -4,7 +4,7 @@ import (
 	"runtime"
 	"testing"
 
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 func TestIsContainerRunModeHonorsExplicitDockerMarkers(t *testing.T) {
@@ -147,3 +147,4 @@ func containsString(values []string, target string) bool {
 	}
 	return false
 }
+

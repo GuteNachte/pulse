@@ -18,8 +18,8 @@ import (
 
 	"gutenacht.site/pulse"
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/common"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/common"
+	"gutenacht.site/pulse/server/entities/system"
 
 	"github.com/fxamacker/cbor/v2"
 	"github.com/lxzan/gws"
@@ -329,3 +329,4 @@ func getUserAgent() string {
 	}
 	return fmt.Sprintf(uaBase, uaMac)
 }
+

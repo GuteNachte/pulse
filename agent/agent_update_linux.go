@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"gutenacht.site/pulse/internal/common"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/common"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 const linuxAgentUpdateTimeout = 5 * time.Minute
@@ -316,3 +316,4 @@ func (dm *dockerManager) postDockerNoBody(ctx context.Context, endpoint string, 
 	body, _ := io.ReadAll(io.LimitReader(resp.Body, 2048))
 	return fmt.Errorf("docker request failed: %s: %s", resp.Status, strings.TrimSpace(string(body)))
 }
+

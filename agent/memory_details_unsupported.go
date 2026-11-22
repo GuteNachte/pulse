@@ -2,8 +2,9 @@
 
 package agent
 
-import "gutenacht.site/pulse/internal/entities/system"
+import "gutenacht.site/pulse/server/entities/system"
 
 func detectMemoryModuleDetails() []system.MemoryModuleDetails {
 	return nil
 }
+

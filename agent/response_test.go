@@ -5,9 +5,9 @@ import (
 
 	"github.com/fxamacker/cbor/v2"
 	"github.com/stretchr/testify/require"
-	"gutenacht.site/pulse/internal/common"
-	"gutenacht.site/pulse/internal/entities/container"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/common"
+	"gutenacht.site/pulse/server/entities/container"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 func TestNewAgentResponseIncludesGenericSystemData(t *testing.T) {
@@ -76,3 +76,4 @@ func TestContainerStackInfoSurvivesCborRoundTrip(t *testing.T) {
 	require.Equal(t, "/tmp/docker-compose.yml", decoded.Stack.Config)
 	require.Equal(t, "/tmp", decoded.Stack.WorkingDir)
 }
+

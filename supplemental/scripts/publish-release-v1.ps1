@@ -106,9 +106,10 @@ try {
     Write-Host "  Agent image: $LinuxAgentImage"
     Write-Host "  Windows agent: build/releases/agent/$Version/pulse-agent_windows_amd64.exe"
     if ($androidReleaseBuilt) {
-        Write-Host "  Android APK: internal\site\android\app\build\outputs\apk\release\app-release.apk"
+        Write-Host "  Android APK: server\site\android\app\build\outputs\apk\release\app-release.apk"
     }
 } finally {
     Pop-Location
 }
+
 

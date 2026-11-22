@@ -126,7 +126,7 @@ if ($SkipVerify) {
     Write-Warn2 "2/11 跳过本地验证（-SkipVerify）"
 } else {
     Write-Step "2/11 本地验证（web 四件套 + Go）"
-    Push-Location (Join-Path $repoRoot "internal\site")
+    Push-Location (Join-Path $repoRoot "server\site")
     try {
         npm.cmd run check -- --max-diagnostics=200
         if ($LASTEXITCODE -ne 0) { throw "biome check 失败" }
@@ -238,7 +238,7 @@ if ($SkipInstaller) {
 
 # ---------- 步骤 10：版本记录双写门禁 ----------
 Write-Step "10/11 版本记录双写门禁"
-$historyPath = Join-Path $repoRoot "internal\site\src\components\routes\settings\release-history.json"
+$historyPath = Join-Path $repoRoot "server\site\src\components\routes\settings\release-history.json"
 $history = Get-Content -Raw -LiteralPath $historyPath | ConvertFrom-Json
 if ($history[0].version -ne $rawVersion) {
     throw (@"
@@ -315,3 +315,4 @@ Write-Step "Pulse $rawVersion 发布完成"
 Write-Host "  Release: https://github.com/GuteNachte/pulse/releases/tag/$tag"
 Write-Host "  镜像:    $ghcrHub / $ghcrAgent"
 Write-Host "  后续:    各部署实例 docker compose pull && docker compose up -d；Agent 从设置页受控升级。"
+

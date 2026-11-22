@@ -83,8 +83,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File supplemental\scripts\run-hub
 验证命令：
 
 ```powershell
-npm.cmd --prefix internal/site run check -- --max-diagnostics=200
-npm.cmd --prefix internal/site run build
+npm.cmd --prefix server/site run check -- --max-diagnostics=200
+npm.cmd --prefix server/site run build
 go test -tags=testing -count=1 -timeout=240s ./...
 pwsh -NoProfile -ExecutionPolicy Bypass -File supplemental\scripts\check-version-consistency.ps1 -Version 1.0.9
 ```

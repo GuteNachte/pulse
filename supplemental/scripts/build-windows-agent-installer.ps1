@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 # 默认版本从 package.json 动态读取，避免安装包版本落后于主链
 if ([string]::IsNullOrWhiteSpace($Version)) {
-    $pkgJson = Join-Path $repoRoot "internal\site\package.json"
+    $pkgJson = Join-Path $repoRoot "server\site\package.json"
     $Version = (Get-Content -Raw -LiteralPath $pkgJson | ConvertFrom-Json).version
 }
 $releaseDir = Join-Path $repoRoot "build\releases\windows-installer"
@@ -46,3 +46,4 @@ try {
     Remove-Item Env:\GOARCH -ErrorAction SilentlyContinue
     Remove-Item Env:\PULSE_AGENT_VERSION -ErrorAction SilentlyContinue
 }
+

@@ -44,7 +44,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File supplemental/scripts/release.ps1 -
 向导无法替你写内容，步骤 10 会强制检查。发布前必须：
 
 1. 在 `docs/release-notes-next.md` 追加本次「版本发布」条目（过程记录）。
-2. 把上一版本条目从 `internal/site/src/components/routes/settings/release-history.json` 移入 `release-history-archive.json`。
+2. 把上一版本条目从 `server/site/src/components/routes/settings/release-history.json` 移入 `release-history-archive.json`。
 3. 在 `release-history.json` 写入新版本记录，按四端分节：Web / Hub、Agent / 部署、移动端 / Android、文档 / 规则。没有功能改动的端也要写明「随版本同步」。
 
 ## 发布产物

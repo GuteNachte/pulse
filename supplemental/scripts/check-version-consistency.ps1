@@ -107,7 +107,7 @@ function Assert-ForbiddenPatternSet {
     }
 }
 
-$sitePackagePath = Join-Path $repoRoot "internal\site\package.json"
+$sitePackagePath = Join-Path $repoRoot "server\site\package.json"
 if ([string]::IsNullOrWhiteSpace($Version)) {
     $Version = (Read-JsonFile $sitePackagePath).version
 }
@@ -127,12 +127,12 @@ Assert-Equal $failures "internal/site/package.json version" $Version $sitePackag
 
 Assert-PatternSet $failures @(
     @{
-        Path = "internal\site\package-lock.json"
+        Path = "server\site\package-lock.json"
         Pattern = "(?s)^\s*\{\s*`"name`"\s*:\s*`"pulse`"\s*,\s*`"version`"\s*:\s*`"$escapedVersion`""
         Label = "internal/site/package-lock.json root version"
     },
     @{
-        Path = "internal\site\package-lock.json"
+        Path = "server\site\package-lock.json"
         Pattern = "(?s)`"packages`"\s*:\s*\{\s*`"`"\s*:\s*\{\s*`"name`"\s*:\s*`"pulse`"\s*,\s*`"version`"\s*:\s*`"$escapedVersion`""
         Label = "internal/site/package-lock.json package version"
     },
@@ -140,18 +140,18 @@ Assert-PatternSet $failures @(
     @{ Path = "Makefile"; Pattern = "(?m)^AGENT_VERSION\s*\?=\s*$escapedVersion\s*$"; Label = "Makefile AGENT_VERSION" },
     @{ Path = "Makefile"; Pattern = "(?m)^HUB_VERSION\s*\?=\s*$escapedVersion\s*$"; Label = "Makefile HUB_VERSION" },
     @{
-        Path = "internal\site\android\app\build.gradle"
+        Path = "server\site\android\app\build.gradle"
         Pattern = "versionCode\s+project\.hasProperty\('pulseVersionCode'\)\s*\?\s*project\.property\('pulseVersionCode'\)\.toInteger\(\)\s*:\s*$escapedVersionCode"
         Label = "Android versionCode"
     },
     @{
-        Path = "internal\site\android\app\build.gradle"
+        Path = "server\site\android\app\build.gradle"
         Pattern = "versionName\s+project\.hasProperty\('pulseVersionName'\)\s*\?\s*project\.property\('pulseVersionName'\)\s*:\s*`"$escapedVersion`""
         Label = "Android versionName"
     },
-    @{ Path = "internal\dockerfile_agent"; Pattern = "ARG\s+AGENT_VERSION=$escapedVersion"; Label = "dockerfile_agent AGENT_VERSION" },
-    @{ Path = "internal\dockerfile_agent_intel"; Pattern = "ARG\s+AGENT_VERSION=$escapedVersion"; Label = "dockerfile_agent_intel AGENT_VERSION" },
-    @{ Path = "internal\dockerfile_hub"; Pattern = "ARG\s+HUB_VERSION=$escapedVersion"; Label = "dockerfile_hub HUB_VERSION" }
+    @{ Path = "server\dockerfile_agent"; Pattern = "ARG\s+AGENT_VERSION=$escapedVersion"; Label = "dockerfile_agent AGENT_VERSION" },
+    @{ Path = "server\dockerfile_agent_intel"; Pattern = "ARG\s+AGENT_VERSION=$escapedVersion"; Label = "dockerfile_agent_intel AGENT_VERSION" },
+    @{ Path = "server\dockerfile_hub"; Pattern = "ARG\s+HUB_VERSION=$escapedVersion"; Label = "dockerfile_hub HUB_VERSION" }
 )
 
 $scriptDefaults = @(
@@ -204,27 +204,27 @@ Assert-ForbiddenPatternSet $failures @(
 
 Assert-PatternSet $failures @(
     @{
-        Path = "internal\site\src\components\routes\settings\about.tsx"
+        Path = "server\site\src\components\routes\settings\about.tsx"
         Pattern = 'import\s+sitePackage\s+from\s+"../../../../package\.json"'
         Label = "About reads Web/Android version from package.json"
     },
     @{
-        Path = "internal\site\src\components\routes\settings\about.tsx"
+        Path = "server\site\src\components\routes\settings\about.tsx"
         Pattern = 'const\s+WEB_VERSION\s*=\s*sitePackage\.version'
         Label = "About uses package.json as version source"
     },
     @{
-        Path = "internal\site\src\components\routes\settings\about.tsx"
+        Path = "server\site\src\components\routes\settings\about.tsx"
         Pattern = '\{\s*label:\s*"Web"\s*,\s*value:\s*WEB_VERSION'
         Label = "About displays Web version from shared source"
     },
     @{
-        Path = "internal\site\src\components\routes\settings\about.tsx"
+        Path = "server\site\src\components\routes\settings\about.tsx"
         Pattern = '\{\s*label:\s*"Android"\s*,\s*value:\s*WEB_VERSION'
         Label = "About displays Android version from shared source"
     },
     @{
-        Path = "internal\site\src\components\routes\settings\about.tsx"
+        Path = "server\site\src\components\routes\settings\about.tsx"
         Pattern = 'label="Agent 实际版本"'
         Label = "About displays actual Agent versions"
     },
@@ -247,10 +247,10 @@ Assert-PatternSet $failures @(
 )
 
 $versionedTextFiles = @(
-    "internal\site\src\lib\agent-install.ts",
-    "internal\site\src\components\routes\settings\release-history.ts",
-    "internal\site\index.html",
-    "internal\site\public\static\manifest.json",
+    "server\site\src\lib\agent-install.ts",
+    "server\site\src\components\routes\settings\release-history.ts",
+    "server\site\index.html",
+    "server\site\public\static\manifest.json",
     "supplemental\docker\agent\docker-compose.yml",
     "supplemental\docker\hub\docker-compose.yml",
     "supplemental\docker\local-dev\docker-compose.yml",
@@ -276,3 +276,4 @@ if ($failures.Count -gt 0) {
 
 Write-Host ""
 Write-Host "Version consistency check passed for $Version. Android versionCode: $androidVersionCode"
+

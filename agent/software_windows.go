@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"gutenacht.site/pulse/internal/entities/service"
+	"gutenacht.site/pulse/server/entities/service"
 )
 
 type softwareManager struct{}
@@ -114,3 +114,4 @@ func matchWindowsProcesses(names []string, rows []windowsProcessRow) []*service.
 	}
 	return results
 }
+

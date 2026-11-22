@@ -5,7 +5,7 @@ import (
 	"runtime"
 
 	"github.com/shirou/gopsutil/v4/cpu"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 var lastCpuTimes = make(map[uint16]cpu.TimesStat)
@@ -129,3 +129,4 @@ func getAllBusy(t cpu.TimesStat) (float64, float64) {
 
 	return tot, busy
 }
+

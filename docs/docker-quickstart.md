@@ -102,8 +102,8 @@ Pulse 的镜像是标准 OCI 镜像，可以自己构建、自己托管：
 
 ```bash
 # 在源码仓库根目录
-docker build -f internal/dockerfile_hub   -t <你的仓库>/pulse-hub:1.0.9   .
-docker build -f internal/dockerfile_agent -t <你的仓库>/pulse-agent:1.0.9 .
+docker build -f server/dockerfile_hub   -t <你的仓库>/pulse-hub:1.0.9   .
+docker build -f server/dockerfile_agent -t <你的仓库>/pulse-agent:1.0.9 .
 docker push <你的仓库>/pulse-hub:1.0.9
 docker push <你的仓库>/pulse-agent:1.0.9
 ```

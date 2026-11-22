@@ -32,16 +32,16 @@ jobs:
           fi
       - name: Prepare embedded site placeholder
         run: |
-          mkdir -p internal/site/dist/static
-          printf "<!doctype html><title>placeholder</title>" > internal/site/dist/index.html
-          cp internal/site/public/sw.js internal/site/dist/sw.js
-          cp internal/site/public/static/manifest.json internal/site/dist/static/manifest.json
+          mkdir -p server/site/dist/static
+          printf "<!doctype html><title>placeholder</title>" > server/site/dist/index.html
+          cp server/site/public/sw.js server/site/dist/sw.js
+          cp server/site/public/static/manifest.json server/site/dist/static/manifest.json
       - name: Run go vet
         run: go vet -tags=testing ./...
       # 2026-10-30 hub 包在免费 runner 的慢盘上 SQLite 密集测试约 30 分钟（本地 190 秒），
       # 与其余包拆开各自计时，避免整体任务超时；hub 单包给 60 分钟上限。
       - name: Run Go tests (excluding hub)
-        run: go test -tags=testing -count=1 -timeout=900s $(go list ./... | grep -v '/internal/hub$')
+        run: go test -tags=testing -count=1 -timeout=900s $(go list ./... | grep -v '/server/hub$')
 
   go-hub:
     name: Go quality (hub)
@@ -55,26 +55,26 @@ jobs:
           cache: true
       - name: Prepare embedded site placeholder
         run: |
-          mkdir -p internal/site/dist/static
-          printf "<!doctype html><title>placeholder</title>" > internal/site/dist/index.html
-          cp internal/site/public/sw.js internal/site/dist/sw.js
-          cp internal/site/public/static/manifest.json internal/site/dist/static/manifest.json
+          mkdir -p server/site/dist/static
+          printf "<!doctype html><title>placeholder</title>" > server/site/dist/index.html
+          cp server/site/public/sw.js server/site/dist/sw.js
+          cp server/site/public/static/manifest.json server/site/dist/static/manifest.json
       - name: Run hub package tests
-        run: go test -tags=testing -count=1 -timeout=3600s ./internal/hub/
+        run: go test -tags=testing -count=1 -timeout=3600s ./server/hub/
 
   web:
     name: Web quality
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: internal/site
+        working-directory: server/site
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: internal/site/package-lock.json
+          cache-dependency-path: server/site/package-lock.json
       - name: Install dependencies
         run: npm ci
       - name: Compile i18n catalogs

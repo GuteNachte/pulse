@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"gutenacht.site/pulse/internal/entities/smart"
+	"gutenacht.site/pulse/server/entities/smart"
 )
 
 func TestMdraidMockSysfsScanAndCollect(t *testing.T) {
@@ -101,3 +101,4 @@ func TestMdraidSmartStatus(t *testing.T) {
 		t.Fatalf("mdraidSmartStatus(unknown) = %q, want UNKNOWN", got)
 	}
 }
+

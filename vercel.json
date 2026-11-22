@@ -1,9 +1,9 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"framework": "vite",
-	"installCommand": "npm ci --prefix internal/site",
-	"buildCommand": "npm --prefix internal/site run build:demo",
-	"outputDirectory": "internal/site/dist",
+	"installCommand": "npm ci --prefix server/site",
+	"buildCommand": "npm --prefix server/site run build:demo",
+	"outputDirectory": "server/site/dist",
 	"rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
 	"headers": [
 		{

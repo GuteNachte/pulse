@@ -3,7 +3,7 @@ package agent
 import (
 	"strings"
 
-	"gutenacht.site/pulse/internal/entities/service"
+	"gutenacht.site/pulse/server/entities/service"
 )
 
 var containerProcessNames = map[string]struct{}{
@@ -74,3 +74,4 @@ func uniqueStrings(values []string) []string {
 	}
 	return result
 }
+

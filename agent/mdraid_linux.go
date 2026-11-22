@@ -10,7 +10,7 @@ import (
 	"strings"
 
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/smart"
+	"gutenacht.site/pulse/server/entities/smart"
 )
 
 // mdraidSysfsRoot is a test hook; production value is "/sys".
@@ -231,3 +231,4 @@ func readMdraidBlockCapacityBytes(blockName, root string) (uint64, bool) {
 
 	return sectors * logicalBlockSize, true
 }
+

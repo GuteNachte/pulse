@@ -13,7 +13,7 @@ import (
 
 	"gutenacht.site/pulse/agent/health"
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 // ConnectionManager manages the WebSocket connection state and events for the agent.
@@ -245,3 +245,4 @@ func shouldExitOnErr(err error) bool {
 	}
 	return false
 }
+

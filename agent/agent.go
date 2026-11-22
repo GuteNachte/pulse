@@ -14,8 +14,8 @@ import (
 	"gutenacht.site/pulse"
 	"gutenacht.site/pulse/agent/deltatracker"
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/common"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/common"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 const defaultDataCacheTimeMs uint16 = 60_000
@@ -277,3 +277,4 @@ func (a *Agent) Stop() error {
 func (a *Agent) getFingerprint() string {
 	return GetFingerprint(a.dataDir, a.systemDetails.Hostname, a.systemDetails.CpuModel)
 }
+

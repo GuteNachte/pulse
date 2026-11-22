@@ -8,7 +8,7 @@ import (
 	"time"
 
 	psutilNet "github.com/shirou/gopsutil/v4/net"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 func detectNetworkInterfaceDetails(valid map[string]struct{}) []system.NetworkInterfaceDetails {
@@ -72,3 +72,4 @@ func findInterfaceMac(interfaces []psutilNet.InterfaceStat, name string) string 
 	}
 	return ""
 }
+

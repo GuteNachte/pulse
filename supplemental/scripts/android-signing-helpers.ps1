@@ -129,7 +129,7 @@ function Test-AndroidReleaseApk {
     }
 
     $resolvedVersion = Resolve-AndroidReleaseVersion -Version $Version
-    $fingerprintPath = Join-Path $RepositoryRoot "internal\site\android\release-certificate.sha256"
+    $fingerprintPath = Join-Path $RepositoryRoot "server\site\android\release-certificate.sha256"
     if (-not (Test-Path -LiteralPath $fingerprintPath -PathType Leaf)) {
         throw "Android Release certificate fingerprint does not exist: $fingerprintPath"
     }
@@ -397,3 +397,4 @@ function Remove-WindowsGenericCredential {
         throw "Unable to delete Windows credential '$Target' (Win32 $errorCode)."
     }
 }
+

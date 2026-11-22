@@ -261,8 +261,8 @@ function Stop-ProjectDevWrappers {
     param([string]$RepoRoot)
     $escapedRepo = [Regex]::Escape($RepoRoot)
     $patterns = @(
-        "$escapedRepo\\internal\\site.*\bnpm-cli\.js\b.*\bdev\b",
-        "$escapedRepo\\internal\\site.*\bvite\.js\b",
+        "$escapedRepo\\server\\site.*\bnpm-cli\.js\b.*\bdev\b",
+        "$escapedRepo\\server\\site.*\bvite\.js\b",
         "\bgo\.exe\b.*\brun\b.*\./internal/cmd/hub\b",
         "$escapedRepo\\build\\dev\\hub-dev\.exe\b"
     )
@@ -287,7 +287,7 @@ function Stop-ProjectDevWrappers {
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 . (Join-Path $PSScriptRoot "release-script-helpers.ps1")
 . (Join-Path $PSScriptRoot "agent-release-retention.ps1")
-$siteDir = Join-Path $repoRoot "internal\site"
+$siteDir = Join-Path $repoRoot "server\site"
 $dataPath = Join-Path $repoRoot $DataDir
 $logDir = Join-Path $repoRoot "build\dev-logs"
 $devBinDir = Join-Path $repoRoot "build\dev"
@@ -362,7 +362,7 @@ if (-not $viteListening) {
     $nodePath = (Get-Command node.exe -ErrorAction Stop).Source
     $viteCli = Join-Path $siteDir "node_modules\vite\bin\vite.js"
     if (-not (Test-Path $viteCli)) {
-        throw "Vite CLI not found. Run npm install in internal\site first."
+        throw "Vite CLI not found. Run npm install in server\site first."
     }
     Start-DevProcess `
         -FilePath $nodePath `
@@ -425,5 +425,6 @@ do {
         }
     }
 } while ($true)
+
 
 

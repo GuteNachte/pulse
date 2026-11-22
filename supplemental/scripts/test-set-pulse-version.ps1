@@ -6,14 +6,14 @@ $checkerPath = Join-Path $PSScriptRoot "check-version-consistency.ps1"
 $targetVersion = "1.0.6-beta.1"
 
 $fixtureFiles = @(
-    "internal\site\package.json",
-    "internal\site\package-lock.json",
+    "server\site\package.json",
+    "server\site\package-lock.json",
     "pulse.go",
     "Makefile",
-    "internal\site\android\app\build.gradle",
-    "internal\dockerfile_agent",
-    "internal\dockerfile_agent_intel",
-    "internal\dockerfile_hub",
+    "server\site\android\app\build.gradle",
+    "server\dockerfile_agent",
+    "server\dockerfile_agent_intel",
+    "server\dockerfile_hub",
     "supplemental\scripts\build-agent-v1.ps1",
     "supplemental\scripts\publish-agent-v1.ps1",
     "supplemental\scripts\publish-hub-v1.ps1",
@@ -25,11 +25,11 @@ $fixtureFiles = @(
     "supplemental\docker\hub\docker-compose.yml",
     "supplemental\docker\local-dev\docker-compose.yml",
     "supplemental\docker\same-system\docker-compose.yml",
-    "internal\site\src\components\routes\settings\about.tsx",
-    "internal\site\src\components\routes\settings\release-history.ts",
-    "internal\site\src\lib\agent-install.ts",
-    "internal\site\index.html",
-    "internal\site\public\static\manifest.json",
+    "server\site\src\components\routes\settings\about.tsx",
+    "server\site\src\components\routes\settings\release-history.ts",
+    "server\site\src\lib\agent-install.ts",
+    "server\site\index.html",
+    "server\site\public\static\manifest.json",
     "docs\agent-1.0-install.md",
     "docs\flynas-compose-checklist.md",
     "docs\local-dev-runbook.md",
@@ -111,13 +111,13 @@ try {
     $updateResult = Invoke-PwshFile -Path $updaterPath -Arguments @("-Version", $targetVersion, "-RepositoryRoot", $fixtureRoot)
     Assert-Success "Version update" $updateResult
 
-    $package = Get-Content -Raw -LiteralPath (Join-Path $fixtureRoot "internal\site\package.json") | ConvertFrom-Json
-    $packageLock = Get-Content -Raw -LiteralPath (Join-Path $fixtureRoot "internal\site\package-lock.json") | ConvertFrom-Json -AsHashtable
+    $package = Get-Content -Raw -LiteralPath (Join-Path $fixtureRoot "server\site\package.json") | ConvertFrom-Json
+    $packageLock = Get-Content -Raw -LiteralPath (Join-Path $fixtureRoot "server\site\package-lock.json") | ConvertFrom-Json -AsHashtable
     Assert-EqualValue "package.json version" $targetVersion $package.version
     Assert-EqualValue "package-lock root version" $targetVersion $packageLock["version"]
     Assert-EqualValue "package-lock package version" $targetVersion $packageLock["packages"][""]["version"]
 
-    $gradle = Get-Content -Raw -LiteralPath (Join-Path $fixtureRoot "internal\site\android\app\build.gradle")
+    $gradle = Get-Content -Raw -LiteralPath (Join-Path $fixtureRoot "server\site\android\app\build.gradle")
     if ($gradle -notmatch 'versionCode\s+project.*:\s*10006') { throw "Android versionCode was not kept at 10006." }
     if ($gradle -notmatch 'versionName\s+project.*:\s*"1\.0\.6-beta\.1"') { throw "Android versionName was not updated." }
 
@@ -130,7 +130,7 @@ try {
     Assert-HashesEqual "Idempotent hash" $hashesAfterFirstRun (Get-FixtureHashes -FixtureRoot $fixtureRoot)
 
     $rollbackFixtureRoot = New-VersionFixture
-    $aboutPath = Join-Path $rollbackFixtureRoot "internal\site\src\components\routes\settings\about.tsx"
+    $aboutPath = Join-Path $rollbackFixtureRoot "server\site\src\components\routes\settings\about.tsx"
     $aboutContent = Get-Content -Raw -LiteralPath $aboutPath
     [System.IO.File]::WriteAllText($aboutPath, $aboutContent.Replace('../../../../package.json', '../../../../package.invalid.json'), [System.Text.UTF8Encoding]::new($false))
     $hashesBeforeFailure = Get-FixtureHashes -FixtureRoot $rollbackFixtureRoot
@@ -150,3 +150,4 @@ try {
         Remove-Item -LiteralPath $rollbackFixtureRoot -Recurse -Force
     }
 }
+

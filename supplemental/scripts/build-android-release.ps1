@@ -25,7 +25,7 @@ if (-not (Test-Path -LiteralPath $signingProperties.storeFile -PathType Leaf)) {
     throw "Android Release keystore does not exist: $($signingProperties.storeFile)"
 }
 
-$siteRoot = Join-Path $RepositoryRoot "internal\site"
+$siteRoot = Join-Path $RepositoryRoot "server\site"
 $androidRoot = Join-Path $siteRoot "android"
 $apkPath = Join-Path $androidRoot "app\build\outputs\apk\release\app-release.apk"
 
@@ -91,3 +91,4 @@ try {
     }
     throw
 }
+

@@ -9,7 +9,7 @@ import (
 	"strings"
 
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/smart"
+	"gutenacht.site/pulse/server/entities/smart"
 )
 
 // emmcSysfsRoot is a test hook; production value is "/sys".
@@ -213,3 +213,4 @@ func hasEmmcHealthFiles(deviceDir string) bool {
 	}
 	return false
 }
+

@@ -68,8 +68,8 @@ tidy:
 	go mod tidy
 
 build-web-ui:
-	npm ci --prefix ./internal/site
-	npm run --prefix ./internal/site build
+	npm ci --prefix ./server/site
+	npm run --prefix ./server/site build
 
 # Conditional .NET build - only for Windows
 build-dotnet-conditional:
@@ -91,40 +91,40 @@ fetch-smartctl-conditional:
 
 # Update build-agent to include conditional .NET build
 build-agent: tidy build-dotnet-conditional fetch-smartctl-conditional
-	GOOS=$(OS) GOARCH=$(ARCH) go build $(AGENT_GO_TAGS) -o ./build/pulse-agent_$(OS)_$(ARCH)$(EXE_EXT) -ldflags "-w -s -X gutenacht.site/pulse.Version=$(AGENT_VERSION)" ./internal/cmd/agent
+	GOOS=$(OS) GOARCH=$(ARCH) go build $(AGENT_GO_TAGS) -o ./build/pulse-agent_$(OS)_$(ARCH)$(EXE_EXT) -ldflags "-w -s -X gutenacht.site/pulse.Version=$(AGENT_VERSION)" ./server/cmd/agent
 
 build-hub: tidy $(if $(filter false,$(SKIP_WEB)),build-web-ui)
-	GOOS=$(OS) GOARCH=$(ARCH) go build -o ./build/pulse-hub_$(OS)_$(ARCH)$(EXE_EXT) -ldflags "-w -s -X gutenacht.site/pulse.Version=$(HUB_VERSION) -X gutenacht.site/pulse.BuildCommit=$(BUILD_COMMIT) -X gutenacht.site/pulse.BuildTime=$(BUILD_TIME)" ./internal/cmd/hub
+	GOOS=$(OS) GOARCH=$(ARCH) go build -o ./build/pulse-hub_$(OS)_$(ARCH)$(EXE_EXT) -ldflags "-w -s -X gutenacht.site/pulse.Version=$(HUB_VERSION) -X gutenacht.site/pulse.BuildCommit=$(BUILD_COMMIT) -X gutenacht.site/pulse.BuildTime=$(BUILD_TIME)" ./server/cmd/hub
 
 build-hub-dev: tidy
-	mkdir -p ./internal/site/dist && touch ./internal/site/dist/index.html
-	GOOS=$(OS) GOARCH=$(ARCH) go build -tags development -o ./build/pulse-hub-dev_$(OS)_$(ARCH)$(EXE_EXT) -ldflags "-w -s -X gutenacht.site/pulse.Version=$(HUB_VERSION) -X gutenacht.site/pulse.BuildCommit=$(BUILD_COMMIT) -X gutenacht.site/pulse.BuildTime=$(BUILD_TIME)" ./internal/cmd/hub
+	mkdir -p ./server/site/dist && touch ./server/site/dist/index.html
+	GOOS=$(OS) GOARCH=$(ARCH) go build -tags development -o ./build/pulse-hub-dev_$(OS)_$(ARCH)$(EXE_EXT) -ldflags "-w -s -X gutenacht.site/pulse.Version=$(HUB_VERSION) -X gutenacht.site/pulse.BuildCommit=$(BUILD_COMMIT) -X gutenacht.site/pulse.BuildTime=$(BUILD_TIME)" ./server/cmd/hub
 
 build: build-agent build-hub
 
 generate-locales:
-	@if [ ! -f ./internal/site/src/locales/zh-CN/zh-CN.ts ]; then \
+	@if [ ! -f ./server/site/src/locales/zh-CN/zh-CN.ts ]; then \
 		echo "Generating locales..."; \
-		npm ci --prefix ./internal/site && npm run --prefix ./internal/site sync; \
+		npm ci --prefix ./server/site && npm run --prefix ./server/site sync; \
 	fi
 
 dev-server: generate-locales
-	npm run --prefix ./internal/site dev -- --host 0.0.0.0
+	npm run --prefix ./server/site dev -- --host 0.0.0.0
 
 dev-hub: export ENV=dev
 dev-hub:
-	mkdir -p ./internal/site/dist && touch ./internal/site/dist/index.html
+	mkdir -p ./server/site/dist && touch ./server/site/dist/index.html
 	@if command -v entr >/dev/null 2>&1; then \
-		find ./internal -type f -name '*.go' | entr -r -s "cd ./internal/cmd/hub && go run -tags development . serve --http 0.0.0.0:8090"; \
+		find ./internal -type f -name '*.go' | entr -r -s "cd ./server/cmd/hub && go run -tags development . serve --http 0.0.0.0:8090"; \
 	else \
-		cd ./internal/cmd/hub && go run -tags development . serve --http 0.0.0.0:8090; \
+		cd ./server/cmd/hub && go run -tags development . serve --http 0.0.0.0:8090; \
 	fi
 
 dev-agent:
 	@if command -v entr >/dev/null 2>&1; then \
-		find ./internal/cmd/agent/*.go ./agent/*.go | entr -r go run $(AGENT_GO_TAGS) gutenacht.site/pulse/internal/cmd/agent; \
+		find ./server/cmd/agent/*.go ./agent/*.go | entr -r go run $(AGENT_GO_TAGS) gutenacht.site/pulse/server/cmd/agent; \
 	else \
-		go run $(AGENT_GO_TAGS) gutenacht.site/pulse/internal/cmd/agent; \
+		go run $(AGENT_GO_TAGS) gutenacht.site/pulse/server/cmd/agent; \
 	fi
 	
 build-dotnet:

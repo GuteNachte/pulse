@@ -2,7 +2,7 @@
 
 package agent
 
-import "gutenacht.site/pulse/internal/entities/service"
+import "gutenacht.site/pulse/server/entities/service"
 
 type softwareManager struct{}
 
@@ -17,3 +17,4 @@ func (sm *softwareManager) getSoftwareStats([]string) []*service.Service {
 func (sm *softwareManager) searchSoftware(string, uint16) []*service.Service {
 	return nil
 }
+

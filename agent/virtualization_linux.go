@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 var linuxDmiVirtualizationRoot = "/sys/class/dmi/id"
@@ -248,3 +248,4 @@ func detectVirtualBoxRunningVMs() map[string]struct{} {
 	}
 	return running
 }
+

@@ -11,7 +11,7 @@ import (
 	"github.com/shirou/gopsutil/v4/process"
 	"gutenacht.site/pulse"
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 func (a *Agent) buildCapabilities() *system.AgentCapabilities {
@@ -347,3 +347,4 @@ func fileExists(path string) bool {
 	_, err := os.Stat(path)
 	return err == nil
 }
+

@@ -9,7 +9,7 @@ import (
 	"strings"
 
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 const (
@@ -260,3 +260,4 @@ func (gm *GPUManager) parseIntelData(line string, engineNames []string, friendly
 	}
 	return sample, nil
 }
+

@@ -10,7 +10,7 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 // NVML constants and types
@@ -222,3 +222,4 @@ func (c *nvmlCollector) collect() {
 		slog.Debug("NVML: Collected data", "gpu", gpu)
 	}
 }
+

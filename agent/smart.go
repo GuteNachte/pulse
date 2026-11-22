@@ -19,7 +19,7 @@ import (
 	"time"
 
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/smart"
+	"gutenacht.site/pulse/server/entities/smart"
 )
 
 // SmartManager manages data collection for SMART devices
@@ -1389,3 +1389,4 @@ func NewSmartManager() (*SmartManager, error) {
 	sm.smartctlPath = path
 	return sm, nil
 }
+

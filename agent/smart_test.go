@@ -11,7 +11,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gutenacht.site/pulse/internal/entities/smart"
+	"gutenacht.site/pulse/server/entities/smart"
 )
 
 func TestParseSmartForScsi(t *testing.T) {
@@ -1378,3 +1378,4 @@ func TestLookupDarwinNvmeCapacityProviderError(t *testing.T) {
 	// Cache should be initialized even on error so we don't retry (Once already fired)
 	assert.NotNil(t, sm.darwinNvmeCapacity)
 }
+

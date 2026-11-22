@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 $builderPath = Join-Path $PSScriptRoot "build-android-release.ps1"
-$gradlePath = Join-Path $repoRoot "internal\site\android\app\build.gradle"
+$gradlePath = Join-Path $repoRoot "server\site\android\app\build.gradle"
 if (-not (Test-Path -LiteralPath $builderPath -PathType Leaf)) {
     throw "Android Release builder does not exist: $builderPath"
 }
@@ -53,17 +53,17 @@ $toolRoot = Join-Path $tempRoot "tools"
 $tracePath = Join-Path $tempRoot "gradle-trace.txt"
 $fingerprint = "AB" * 32
 $wrongFingerprint = "CD" * 32
-$apkPath = Join-Path $fixtureRoot "internal\site\android\app\build\outputs\apk\release\app-release.apk"
+$apkPath = Join-Path $fixtureRoot "server\site\android\app\build\outputs\apk\release\app-release.apk"
 
 New-Item -ItemType Directory -Path $toolRoot -Force | Out-Null
-New-Item -ItemType Directory -Path (Join-Path $fixtureRoot "internal\site\android") -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $fixtureRoot "server\site\android") -Force | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $fixtureRoot "private") -Force | Out-Null
 try {
     $fakeGradle = Join-Path $toolRoot "fake-gradle.ps1"
     @'
 param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Remaining)
 Add-Content -LiteralPath $env:PULSE_TEST_GRADLE_TRACE -Value ($Remaining -join " ")
-$apkPath = Join-Path $env:PULSE_TEST_REPOSITORY "internal\site\android\app\build\outputs\apk\release\app-release.apk"
+$apkPath = Join-Path $env:PULSE_TEST_REPOSITORY "server\site\android\app\build\outputs\apk\release\app-release.apk"
 New-Item -ItemType Directory -Path (Split-Path -Parent $apkPath) -Force | Out-Null
 [System.IO.File]::WriteAllBytes($apkPath, [byte[]](1, 2, 3, 4))
 exit 0
@@ -98,7 +98,7 @@ exit 0
         "keyPassword=private-key-password"
     ) | Set-Content -LiteralPath $signingPropertiesPath -Encoding utf8NoBOM
     $fingerprint | Set-Content `
-        -LiteralPath (Join-Path $fixtureRoot "internal\site\android\release-certificate.sha256") `
+        -LiteralPath (Join-Path $fixtureRoot "server\site\android\release-certificate.sha256") `
         -Encoding ascii `
         -NoNewline
 
@@ -137,7 +137,7 @@ exit 0
     }
 
     $defaultGradleRelativePath = if ($IsWindows) {
-        "internal\site\android\gradlew.bat"
+        "server\site\android\gradlew.bat"
     } else {
         "internal/site/android/gradlew"
     }
@@ -146,8 +146,8 @@ exit 0
         @'
 @echo off
 echo %*>>"%PULSE_TEST_GRADLE_TRACE%"
-if not exist "%PULSE_TEST_REPOSITORY%\internal\site\android\app\build\outputs\apk\release" mkdir "%PULSE_TEST_REPOSITORY%\internal\site\android\app\build\outputs\apk\release"
->"%PULSE_TEST_REPOSITORY%\internal\site\android\app\build\outputs\apk\release\app-release.apk" echo fake-apk
+if not exist "%PULSE_TEST_REPOSITORY%\server\site\android\app\build\outputs\apk\release" mkdir "%PULSE_TEST_REPOSITORY%\server\site\android\app\build\outputs\apk\release"
+>"%PULSE_TEST_REPOSITORY%\server\site\android\app\build\outputs\apk\release\app-release.apk" echo fake-apk
 exit /b 0
 '@ | Set-Content -LiteralPath $defaultGradlePath -Encoding ascii
     } else {
@@ -233,3 +233,4 @@ printf 'fake-apk' > "$apk_dir/app-release.apk"
 }
 
 Write-Host "Android Release build tests passed."
+

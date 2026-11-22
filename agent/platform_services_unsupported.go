@@ -5,7 +5,7 @@ package agent
 import (
 	"errors"
 
-	"gutenacht.site/pulse/internal/entities/service"
+	"gutenacht.site/pulse/server/entities/service"
 )
 
 type serviceManager struct{}
@@ -25,3 +25,4 @@ func (sm *serviceManager) searchServices(string, uint16) []*service.Service {
 func (sm *serviceManager) controlService(string, string) error {
 	return errors.ErrUnsupported
 }
+

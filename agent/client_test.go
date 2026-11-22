@@ -12,7 +12,7 @@ import (
 
 	"gutenacht.site/pulse"
 
-	"gutenacht.site/pulse/internal/common"
+	"gutenacht.site/pulse/server/common"
 
 	"github.com/fxamacker/cbor/v2"
 	"github.com/stretchr/testify/assert"
@@ -451,3 +451,4 @@ func TestGetToken(t *testing.T) {
 		assert.Equal(t, expectedToken, token)
 	})
 }
+

@@ -32,7 +32,7 @@ jobs:
         run: |
           raw="${{ github.event.inputs.version || github.ref_name }}"
           if [ -z "$raw" ] || [ "$raw" = "main" ]; then
-            raw="$(node -p "require('./internal/site/package.json').version")"
+            raw="$(node -p "require('./server/site/package.json').version")"
           fi
           echo "version=${raw#v}" >> "$GITHUB_OUTPUT"
           # GHCR 要求仓库路径全小写，GitHub 用户名可能含大写
@@ -55,7 +55,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: internal/dockerfile_hub
+          file: server/dockerfile_hub
           platforms: linux/amd64,linux/arm64
           push: true
           build-args: |
@@ -77,19 +77,19 @@ jobs:
       matrix:
         include:
           - variant: default
-            dockerfile: internal/dockerfile_agent
+            dockerfile: server/dockerfile_agent
             platforms: linux/amd64,linux/arm64
             suffix: ""
           - variant: alpine
-            dockerfile: internal/dockerfile_agent_alpine
+            dockerfile: server/dockerfile_agent_alpine
             platforms: linux/amd64,linux/arm64
             suffix: "-alpine"
           - variant: intel
-            dockerfile: internal/dockerfile_agent_intel
+            dockerfile: server/dockerfile_agent_intel
             platforms: linux/amd64
             suffix: "-intel"
           - variant: nvidia
-            dockerfile: internal/dockerfile_agent_nvidia
+            dockerfile: server/dockerfile_agent_nvidia
             platforms: linux/amd64
             suffix: "-nvidia"
     steps:
@@ -101,7 +101,7 @@ jobs:
         run: |
           raw="${{ github.event.inputs.version || github.ref_name }}"
           if [ -z "$raw" ] || [ "$raw" = "main" ]; then
-            raw="$(node -p "require('./internal/site/package.json').version")"
+            raw="$(node -p "require('./server/site/package.json').version")"
           fi
           echo "version=${raw#v}" >> "$GITHUB_OUTPUT"
           echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"

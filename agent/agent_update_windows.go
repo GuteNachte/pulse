@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"gutenacht.site/pulse/internal/common"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/common"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 const (
@@ -227,3 +227,4 @@ func safeFilePart(value string) string {
 	}
 	return value
 }
+

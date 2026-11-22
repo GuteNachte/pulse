@@ -16,7 +16,7 @@ $repoRoot = if ([string]::IsNullOrWhiteSpace($RepositoryRoot)) {
 
 $resolvedTarget = Resolve-PulseVersion -Version $Version
 $targetVersion = $resolvedTarget.FullVersion
-$packagePath = Join-Path $repoRoot "internal\site\package.json"
+$packagePath = Join-Path $repoRoot "server\site\package.json"
 if (-not (Test-Path -LiteralPath $packagePath)) {
     throw "Repository root does not contain internal/site/package.json: $repoRoot"
 }
@@ -59,23 +59,23 @@ $old = [regex]::Escape($currentVersion)
 $target = $targetVersion
 $rules = [System.Collections.Generic.List[object]]::new()
 
-$rules.Add((New-VersionRule "internal\site\package.json" ('(?m)^(?<prefix>\s*"version"\s*:\s*)"' + $old + '"(?<suffix>\s*,?\s*)$') ('${prefix}"' + $target + '"${suffix}'))) | Out-Null
-$rules.Add((New-VersionRule "internal\site\package-lock.json" ('(?m)^(?<prefix>\s*"version"\s*:\s*)"' + $old + '"(?<suffix>\s*,?\s*)$') ('${prefix}"' + $target + '"${suffix}') 2)) | Out-Null
+$rules.Add((New-VersionRule "server\site\package.json" ('(?m)^(?<prefix>\s*"version"\s*:\s*)"' + $old + '"(?<suffix>\s*,?\s*)$') ('${prefix}"' + $target + '"${suffix}'))) | Out-Null
+$rules.Add((New-VersionRule "server\site\package-lock.json" ('(?m)^(?<prefix>\s*"version"\s*:\s*)"' + $old + '"(?<suffix>\s*,?\s*)$') ('${prefix}"' + $target + '"${suffix}') 2)) | Out-Null
 $rules.Add((New-VersionRule "pulse.go" ('(?m)^(?<prefix>var\s+Version\s*=\s*")' + $old + '(?<suffix>"\s*)$') ('${prefix}' + $target + '${suffix}'))) | Out-Null
 $rules.Add((New-VersionRule "Makefile" ('(?m)^(?<prefix>AGENT_VERSION\s*\?=\s*)' + $old + '(?<suffix>\s*)$') ('${prefix}' + $target + '${suffix}'))) | Out-Null
 $rules.Add((New-VersionRule "Makefile" ('(?m)^(?<prefix>HUB_VERSION\s*\?=\s*)' + $old + '(?<suffix>\s*)$') ('${prefix}' + $target + '${suffix}'))) | Out-Null
-$rules.Add((New-VersionRule "internal\site\android\app\build.gradle" ('(?<prefix>versionName\s+project\.hasProperty\(''pulseVersionName''\)\s*\?\s*project\.property\(''pulseVersionName''\)\s*:\s*")' + $old + '(?<suffix>")') ('${prefix}' + $target + '${suffix}'))) | Out-Null
+$rules.Add((New-VersionRule "server\site\android\app\build.gradle" ('(?<prefix>versionName\s+project\.hasProperty\(''pulseVersionName''\)\s*\?\s*project\.property\(''pulseVersionName''\)\s*:\s*")' + $old + '(?<suffix>")') ('${prefix}' + $target + '${suffix}'))) | Out-Null
 
 if ($resolvedCurrent.AndroidVersionCode -ne $resolvedTarget.AndroidVersionCode) {
     $oldCode = [regex]::Escape([string]$resolvedCurrent.AndroidVersionCode)
     $newCode = [string]$resolvedTarget.AndroidVersionCode
-    $rules.Add((New-VersionRule "internal\site\android\app\build.gradle" ('(?<prefix>versionCode\s+project\.hasProperty\(''pulseVersionCode''\)\s*\?\s*project\.property\(''pulseVersionCode''\)\.toInteger\(\)\s*:\s*)' + $oldCode + '(?<suffix>\b)') ('${prefix}' + $newCode + '${suffix}'))) | Out-Null
+    $rules.Add((New-VersionRule "server\site\android\app\build.gradle" ('(?<prefix>versionCode\s+project\.hasProperty\(''pulseVersionCode''\)\s*\?\s*project\.property\(''pulseVersionCode''\)\.toInteger\(\)\s*:\s*)' + $oldCode + '(?<suffix>\b)') ('${prefix}' + $newCode + '${suffix}'))) | Out-Null
 }
 
 foreach ($entry in @(
-    @{ Path = "internal\dockerfile_agent"; Name = "AGENT_VERSION" },
-    @{ Path = "internal\dockerfile_agent_intel"; Name = "AGENT_VERSION" },
-    @{ Path = "internal\dockerfile_hub"; Name = "HUB_VERSION" }
+    @{ Path = "server\dockerfile_agent"; Name = "AGENT_VERSION" },
+    @{ Path = "server\dockerfile_agent_intel"; Name = "AGENT_VERSION" },
+    @{ Path = "server\dockerfile_hub"; Name = "HUB_VERSION" }
 )) {
     $name = $entry.Name
     $rules.Add((New-VersionRule $entry.Path ('(?m)^(?<prefix>ARG\s+' + $name + '=)' + $old + '(?<suffix>\s*)$') ('${prefix}' + $target + '${suffix}'))) | Out-Null
@@ -100,8 +100,8 @@ foreach ($entry in @(
     @{ Path = "supplemental\docker\hub\docker-compose.yml"; Count = 3 },
     @{ Path = "supplemental\docker\local-dev\docker-compose.yml"; Count = 1 },
     @{ Path = "supplemental\docker\same-system\docker-compose.yml"; Count = 3 },
-    @{ Path = "internal\site\index.html"; Count = 2 },
-    @{ Path = "internal\site\public\static\manifest.json"; Count = 1 },
+    @{ Path = "server\site\index.html"; Count = 2 },
+    @{ Path = "server\site\public\static\manifest.json"; Count = 1 },
     @{ Path = "docs\agent-1.0-install.md"; Count = 2 },
     @{ Path = "docs\flynas-compose-checklist.md"; Count = 11 },
     @{ Path = "docs\local-dev-runbook.md"; Count = 6 },
@@ -111,8 +111,8 @@ foreach ($entry in @(
     $rules.Add((New-VersionRule $entry.Path $old $target $entry.Count)) | Out-Null
 }
 
-$rules.Add((New-VersionRule "internal\site\src\lib\agent-install.ts" ('(?<prefix>AGENT_VERSION\s*=\s*")' + $old + '(?<suffix>")') ('${prefix}' + $target + '${suffix}'))) | Out-Null
-$rules.Add((New-VersionRule "internal\site\src\components\routes\settings\release-history.ts" ('(?<prefix>//\s*当前版本：)' + $old) ('${prefix}' + $target))) | Out-Null
+$rules.Add((New-VersionRule "server\site\src\lib\agent-install.ts" ('(?<prefix>AGENT_VERSION\s*=\s*")' + $old + '(?<suffix>")') ('${prefix}' + $target + '${suffix}'))) | Out-Null
+$rules.Add((New-VersionRule "server\site\src\components\routes\settings\release-history.ts" ('(?<prefix>//\s*当前版本：)' + $old) ('${prefix}' + $target))) | Out-Null
 $rules.Add((New-VersionRule "docs\release-notes-next.md" ('(?m)^(?<prefix># Pulse\s+)' + $old + '(?<suffix>\s+开发记录)(?<eol>\r?)$') ('${prefix}' + $target + '${suffix}${eol}'))) | Out-Null
 $rules.Add((New-VersionRule "docs\release-notes-next.md" ('(?m)^(?<prefix>##\s+)' + $old + '(?<suffix>\s+开发记录)(?<eol>\r?)$') ('${prefix}' + $target + '${suffix}${eol}'))) | Out-Null
 $rules.Add((New-VersionRule "docs\release-notes-next.md" ('(?m)^(?<prefix>> .*?进入 `)' + $old + '(?<suffix>` 开发记录，不再回填到.*)$') ('${prefix}' + $target + '${suffix}'))) | Out-Null
@@ -155,3 +155,4 @@ try {
 }
 
 Write-Host "Pulse version updated from $currentVersion to $targetVersion across $($changedPaths.Count) files."
+

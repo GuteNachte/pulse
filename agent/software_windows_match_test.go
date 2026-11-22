@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"gutenacht.site/pulse/internal/entities/service"
+	"gutenacht.site/pulse/server/entities/service"
 )
 
 func TestMatchWindowsProcessesExcludesContainerRuntimes(t *testing.T) {
@@ -34,3 +34,4 @@ func TestMatchWindowsProcessesExcludesContainerRuntimes(t *testing.T) {
 	require.Equal(t, service.StateRunning, byName["explorer"].State)
 	require.Equal(t, service.StateRunning, byName["NVDisplay.Container"].State)
 }
+

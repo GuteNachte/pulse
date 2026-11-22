@@ -14,14 +14,14 @@ pulse_data
 pulse_data*
 dist
 *.exe
-internal/cmd/hub/hub
-internal/cmd/agent/agent
+server/cmd/hub/hub
+server/cmd/agent/agent
 agent.test
 node_modules
 build
 *timestamp*
 .swc
-internal/site/src/locales/**/*.ts
+server/site/src/locales/**/*.ts
 *.bak
 __debug_*
 .playwright-mcp/

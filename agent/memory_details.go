@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"strings"
 
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 var detectMemoryModuleDetailsFunc = detectMemoryModuleDetails
@@ -41,3 +41,4 @@ func cleanMemoryText(value string) string {
 	}
 	return value
 }
+

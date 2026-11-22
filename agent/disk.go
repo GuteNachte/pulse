@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 
 	"github.com/shirou/gopsutil/v4/disk"
 )
@@ -623,3 +623,4 @@ func (a *Agent) getRootMountPoint() string {
 
 	return "/"
 }
+

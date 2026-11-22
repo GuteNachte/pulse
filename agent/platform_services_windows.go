@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"gutenacht.site/pulse/internal/entities/service"
+	"gutenacht.site/pulse/server/entities/service"
 )
 
 type serviceManager struct{}
@@ -253,3 +253,4 @@ func isProtectedWindowsServiceName(name string) bool {
 		return false
 	}
 }
+

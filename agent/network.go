@@ -10,7 +10,7 @@ import (
 	psutilNet "github.com/shirou/gopsutil/v4/net"
 	"gutenacht.site/pulse/agent/deltatracker"
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 // NicConfig controls inclusion/exclusion of network interfaces via the NICS env var
@@ -268,3 +268,4 @@ func skipNetworkInterface(v psutilNet.IOCountersStat, nicCfg *NicConfig, physica
 		strings.HasPrefix(v.Name, "bond") ||
 		strings.HasPrefix(v.Name, "cali")
 }
+

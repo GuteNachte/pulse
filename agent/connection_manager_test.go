@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -335,3 +335,4 @@ func TestShouldExitOnErr(t *testing.T) {
 		})
 	}
 }
+

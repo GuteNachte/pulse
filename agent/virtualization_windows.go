@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 type windowsComputerSystemRow struct {
@@ -165,3 +165,4 @@ func unmarshalJSONList[T any](raw []byte, rows *[]T) bool {
 	*rows = []T{single}
 	return true
 }
+

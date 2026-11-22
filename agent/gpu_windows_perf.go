@@ -14,7 +14,7 @@ import (
 	"time"
 
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 const windowsGPUCounterInterval = 4 * time.Second
@@ -611,3 +611,4 @@ func normalizeGPUNameForWindowsPerfDedupe(name string) string {
 	normalized = replacer.Replace(normalized)
 	return strings.Join(strings.Fields(normalized), " ")
 }
+

@@ -72,7 +72,7 @@ foreach ($image in $approvedImages) {
 }
 
 $textPaths = @(
-    (Join-Path $repositoryPath "internal\site\src\demo")
+    (Join-Path $repositoryPath "server\site\src\demo")
     (Join-Path $repositoryPath "readme.md")
     (Join-Path $repositoryPath "README.en.md")
     (Join-Path $repositoryPath "docs\public-demo.md")
@@ -99,7 +99,7 @@ foreach ($file in $textFiles) {
     }
 }
 
-$siteRoot = Join-Path $repositoryPath "internal\site"
+$siteRoot = Join-Path $repositoryPath "server\site"
 Push-Location $siteRoot
 try {
     & npm.cmd run build:demo | Out-Host
@@ -117,3 +117,4 @@ finally {
 }
 
 Write-Host "Demo artifact verification passed."
+

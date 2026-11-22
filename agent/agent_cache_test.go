@@ -9,8 +9,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gutenacht.site/pulse/internal/entities/container"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/container"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 func createTestCacheData() *system.CombinedData {
@@ -265,3 +265,4 @@ func TestCacheLargeInterval(t *testing.T) {
 		assert.True(t, isCached)
 	})
 }
+

@@ -5,9 +5,9 @@ import (
 	"unicode/utf8"
 
 	"github.com/fxamacker/cbor/v2"
-	"gutenacht.site/pulse/internal/common"
-	"gutenacht.site/pulse/internal/entities/smart"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/common"
+	"gutenacht.site/pulse/server/entities/smart"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 // newAgentResponse creates an AgentResponse using legacy typed fields.
@@ -41,3 +41,4 @@ func sanitizeResponseText(text string) string {
 	}
 	return strings.TrimSpace(strings.ToValidUTF8(text, ""))
 }
+

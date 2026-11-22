@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	psutilNet "github.com/shirou/gopsutil/v4/net"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 var detectNetworkInterfaceDetailsFunc = detectNetworkInterfaceDetails
@@ -76,3 +76,4 @@ func networkInterfaceAddresses(interfaces []psutilNet.InterfaceStat, name string
 	}
 	return normalizeStringList(ipv4), normalizeStringList(ipv6)
 }
+

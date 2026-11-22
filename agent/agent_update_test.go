@@ -9,7 +9,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 func TestParseAgentUpdateRequest(t *testing.T) {
@@ -116,3 +116,4 @@ func TestReadLastAgentUpdateResultIgnoresMissingAndInvalidFiles(t *testing.T) {
 	require.NoError(t, os.WriteFile(agentUpdateResultPath(dir), []byte(`not-json`), 0600))
 	assert.Nil(t, readLastAgentUpdateResult(dir))
 }
+

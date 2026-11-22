@@ -23,7 +23,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"gutenacht.site/pulse/agent/deltatracker"
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/container"
+	"gutenacht.site/pulse/server/entities/container"
 )
 
 var defaultCacheTimeMs = uint16(60_000)
@@ -2263,3 +2263,4 @@ func TestRedactComposeConfigSecrets(t *testing.T) {
 	assert.NotContains(t, config, "secret")
 	assert.NotContains(t, config, "xyz")
 }
+

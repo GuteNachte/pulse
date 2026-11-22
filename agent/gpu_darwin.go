@@ -14,7 +14,7 @@ import (
 	"time"
 
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 const (
@@ -255,3 +255,4 @@ func (gm *GPUManager) parseMacmonLine(line []byte) bool {
 	gpu.Count++
 	return true
 }
+

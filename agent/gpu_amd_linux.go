@@ -14,7 +14,7 @@ import (
 	"time"
 
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 var amdgpuNameCache = struct {
@@ -349,3 +349,4 @@ func isLikelyAmdIntegratedDeviceID(deviceID string) bool {
 		(value >= 0x1900 && value <= 0x19ff) ||
 		(value >= 0x9800 && value <= 0x98ff)
 }
+

@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"gutenacht.site/pulse/internal/entities/smart"
+	"gutenacht.site/pulse/server/entities/smart"
 )
 
 // windowsPhysicalDisk mirrors the Windows Storage Management API class
@@ -215,3 +215,4 @@ func parseWindowsReliabilityCounters(output []byte) []windowsReliabilityCounter 
 	}
 	return []windowsReliabilityCounter{row}
 }
+

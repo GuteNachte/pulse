@@ -13,7 +13,7 @@ import (
 	"unicode/utf8"
 
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 
 	"github.com/shirou/gopsutil/v4/common"
 	"github.com/shirou/gopsutil/v4/sensors"
@@ -245,3 +245,4 @@ func scaleTemperature(temp float64) float64 {
 	}
 	return scaled100
 }
+

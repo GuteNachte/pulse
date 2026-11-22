@@ -15,7 +15,7 @@ import (
 	"time"
 
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 const (
@@ -766,3 +766,4 @@ func NewGPUManager() (*GPUManager, error) {
 
 	return &gm, nil
 }
+

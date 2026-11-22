@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"gutenacht.site/pulse/internal/entities/smart"
+	"gutenacht.site/pulse/server/entities/smart"
 )
 
 func TestConvertWindowsPhysicalDisks(t *testing.T) {
@@ -182,3 +182,4 @@ func TestApplyWindowsReliability(t *testing.T) {
 	require.Equal(t, uint8(255), entries[deviceName].Data.Temperature)
 	require.Empty(t, entries[deviceName].Data.Attributes)
 }
+

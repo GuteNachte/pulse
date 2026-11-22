@@ -12,7 +12,7 @@ import (
 
 	"github.com/blang/semver"
 	"gutenacht.site/pulse"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 type agentUpdateRequest struct {
@@ -152,3 +152,4 @@ func writeAgentUpdateResult(dataDir string, result *system.AgentUpdateResult) er
 	}
 	return os.WriteFile(path, body, 0600)
 }
+

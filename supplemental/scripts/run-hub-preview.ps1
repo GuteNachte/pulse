@@ -63,7 +63,7 @@ function Wait-PortFree {
 }
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$siteDir = Join-Path $repoRoot "internal\site"
+$siteDir = Join-Path $repoRoot "server\site"
 $dataPath = Join-Path $repoRoot $DataDir
 $previewDir = Join-Path $repoRoot "build\preview"
 $logDir = Join-Path $repoRoot "build\preview-logs"
@@ -174,3 +174,4 @@ Write-Step "Ready: http://localhost:$HubPort (production build, no Vite)"
 Write-Step "Stop with: powershell -NoProfile -ExecutionPolicy Bypass -File supplemental/scripts/run-hub-preview.ps1 -Stop"
 Write-Step "Back to development: run Start-Pulse-Dev.cmd"
 Start-Process "http://localhost:$HubPort"
+

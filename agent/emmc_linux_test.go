@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"gutenacht.site/pulse/internal/entities/smart"
+	"gutenacht.site/pulse/server/entities/smart"
 )
 
 func TestEmmcMockSysfsScanAndCollect(t *testing.T) {
@@ -78,3 +78,4 @@ func TestEmmcMockSysfsScanAndCollect(t *testing.T) {
 		t.Fatalf("attributes len=%d, want >= 3", len(got.Attributes))
 	}
 }
+

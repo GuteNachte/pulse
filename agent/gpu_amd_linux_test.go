@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"gutenacht.site/pulse/agent/utils"
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 func TestNormalizeHexID(t *testing.T) {
@@ -263,3 +263,4 @@ func TestGetAmdGpuNameFromIdsFile(t *testing.T) {
 	name2 := "AMD Radeon 860M Graphics"
 	assert.Equal(t, "AMD Radeon 860M", normalizeAmdgpuName(name2))
 }
+

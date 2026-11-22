@@ -3,7 +3,7 @@ package agent
 import (
 	"strings"
 
-	"gutenacht.site/pulse/internal/entities/system"
+	"gutenacht.site/pulse/server/entities/system"
 )
 
 func makeVirtualizationDetails(virtType string, role string) system.VirtualizationDetails {
@@ -156,3 +156,4 @@ func parseNonEmptyLines(text string) []string {
 	}
 	return result
 }
+

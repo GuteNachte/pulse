@@ -112,7 +112,7 @@ function Test-AgentArtifactManifest {
 function Test-AndroidReleaseArtifact {
     param([System.Collections.Generic.List[string]]$Failures)
 
-    $apkPath = Join-Path $repoRoot "internal\site\android\app\build\outputs\apk\release\app-release.apk"
+    $apkPath = Join-Path $repoRoot "server\site\android\app\build\outputs\apk\release\app-release.apk"
     try {
         $result = Test-AndroidReleaseApk -Version $Version -ApkPath $apkPath -RepositoryRoot $repoRoot
         Write-Host "[OK] Android Release APK verified: $($result.CertificateSha256)"
@@ -198,3 +198,4 @@ if ($failures.Count -gt 0) {
 
 Write-Host ""
 Write-Host "Release verification passed for $Version."
+
