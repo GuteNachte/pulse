@@ -139,7 +139,7 @@ exit 0
     $defaultGradleRelativePath = if ($IsWindows) {
         "server\site\android\gradlew.bat"
     } else {
-        "internal/site/android/gradlew"
+        "server/site/android/gradlew"
     }
     $defaultGradlePath = Join-Path $fixtureRoot $defaultGradleRelativePath
     if ($IsWindows) {
@@ -155,7 +155,7 @@ exit /b 0
 #!/usr/bin/env bash
 set -euo pipefail
 printf '%s\n' "$*" >> "$PULSE_TEST_GRADLE_TRACE"
-apk_dir="$PULSE_TEST_REPOSITORY/internal/site/android/app/build/outputs/apk/release"
+apk_dir="$PULSE_TEST_REPOSITORY/server/site/android/app/build/outputs/apk/release"
 mkdir -p "$apk_dir"
 printf 'fake-apk' > "$apk_dir/app-release.apk"
 '@ | Set-Content -LiteralPath $defaultGradlePath -Encoding utf8NoBOM
@@ -233,4 +233,5 @@ printf 'fake-apk' > "$apk_dir/app-release.apk"
 }
 
 Write-Host "Android Release build tests passed."
+
 

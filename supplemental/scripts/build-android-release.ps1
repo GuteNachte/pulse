@@ -54,7 +54,7 @@ try {
     try {
         if (-not $SkipWebSync) {
             $npmCommand = if ($IsWindows) { "npm.cmd" } else { "npm" }
-            $syncOutput = & $npmCommand --prefix internal/site run android:sync 2>&1 | Out-String
+            $syncOutput = & $npmCommand --prefix server/site run android:sync 2>&1 | Out-String
             if ($LASTEXITCODE -ne 0) {
                 throw "Android Web and Capacitor sync failed."
             }
@@ -91,4 +91,5 @@ try {
     }
     throw
 }
+
 

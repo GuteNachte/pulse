@@ -38,7 +38,7 @@ if (-not $SkipLinuxImageBuild) {
     }
     Push-Location $repoRoot
     try {
-        docker buildx build --load --provenance=false --platform linux/amd64 -f internal/dockerfile_agent -t $LinuxImage --build-arg "AGENT_VERSION=$Version" .
+        docker buildx build --load --provenance=false --platform linux/amd64 -f server/dockerfile_agent -t $LinuxImage --build-arg "AGENT_VERSION=$Version" .
         if ($LASTEXITCODE -ne 0) {
             throw "Docker agent image build failed with exit code $LASTEXITCODE"
         }
@@ -129,4 +129,5 @@ if (-not $SkipPush) {
 
 Prune-AgentReleaseDirectory -Root (Join-Path $repoRoot $BuildDir) -Limit 2
 Prune-AgentReleaseDirectory -Root (Join-Path $repoRoot (Join-Path $DataDir "agent-releases")) -Limit 2
+
 

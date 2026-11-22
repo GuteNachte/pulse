@@ -263,7 +263,7 @@ function Stop-ProjectDevWrappers {
     $patterns = @(
         "$escapedRepo\\server\\site.*\bnpm-cli\.js\b.*\bdev\b",
         "$escapedRepo\\server\\site.*\bvite\.js\b",
-        "\bgo\.exe\b.*\brun\b.*\./internal/cmd/hub\b",
+        "\bgo\.exe\b.*\brun\b.*\./server/cmd/hub\b",
         "$escapedRepo\\build\\dev\\hub-dev\.exe\b"
     )
     $processes = Get-CimInstance Win32_Process | Where-Object {
@@ -384,7 +384,7 @@ if (-not $hubListening) {
     Write-Step "Building Hub dev binary"
     $buildCommit = Get-ReleaseBuildCommit -RepoRoot $repoRoot
     $buildTime = Get-ReleaseBuildTime
-    & $goPath build -tags development -o $hubExePath -ldflags "-w -s -X gutenacht.site/pulse.Version=$HubVersion -X gutenacht.site/pulse.BuildCommit=$buildCommit -X gutenacht.site/pulse.BuildTime=$buildTime" ./internal/cmd/hub
+    & $goPath build -tags development -o $hubExePath -ldflags "-w -s -X gutenacht.site/pulse.Version=$HubVersion -X gutenacht.site/pulse.BuildCommit=$buildCommit -X gutenacht.site/pulse.BuildTime=$buildTime" ./server/cmd/hub
     Write-Step "Starting Hub dev server on http://127.0.0.1:$HubPort"
     Start-DevProcess `
         -FilePath $hubExePath `
@@ -425,6 +425,7 @@ do {
         }
     }
 } while ($true)
+
 
 
 

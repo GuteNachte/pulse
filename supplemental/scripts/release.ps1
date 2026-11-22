@@ -143,7 +143,7 @@ if ($SkipVerify) {
     if ($LASTEXITCODE -ne 0) { throw "go vet 失败" }
     # hub 包在慢盘上约 30 分钟，这里只跑除 hub 外的包（hub 包由 CI go-hub job 覆盖）
     # 注意：包列表必须作为数组逐个传参，PowerShell 会把 -join " " 的单字符串当成一个参数
-    $pkgs = @(go list ./... | Where-Object { $_ -notmatch "/internal/hub$" })
+    $pkgs = @(go list ./... | Where-Object { $_ -notmatch "/server/hub$" })
     go test -tags=testing -count=1 -timeout=900s @pkgs
     if ($LASTEXITCODE -ne 0) { throw "Go 测试失败" }
 }
@@ -315,4 +315,5 @@ Write-Step "Pulse $rawVersion 发布完成"
 Write-Host "  Release: https://github.com/GuteNachte/pulse/releases/tag/$tag"
 Write-Host "  镜像:    $ghcrHub / $ghcrAgent"
 Write-Host "  后续:    各部署实例 docker compose pull && docker compose up -d；Agent 从设置页受控升级。"
+
 

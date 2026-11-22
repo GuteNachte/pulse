@@ -112,11 +112,11 @@ if (-not $SkipBuild) {
         Pop-Location
     }
 
-    Write-Step "Building production Hub binary (embeds internal/site/dist)"
+    Write-Step "Building production Hub binary (embeds server/site/dist)"
     New-Item -ItemType Directory -Force -Path $previewDir | Out-Null
     Push-Location $repoRoot
     try {
-        & $goCommand.Source build -o $previewExe -ldflags "-w -s -X gutenacht.site/pulse.Version=$HubVersion" ./internal/cmd/hub
+        & $goCommand.Source build -o $previewExe -ldflags "-w -s -X gutenacht.site/pulse.Version=$HubVersion" ./server/cmd/hub
         if ($LASTEXITCODE -ne 0) {
             throw "Hub build failed."
         }
@@ -174,4 +174,5 @@ Write-Step "Ready: http://localhost:$HubPort (production build, no Vite)"
 Write-Step "Stop with: powershell -NoProfile -ExecutionPolicy Bypass -File supplemental/scripts/run-hub-preview.ps1 -Stop"
 Write-Step "Back to development: run Start-Pulse-Dev.cmd"
 Start-Process "http://localhost:$HubPort"
+
 

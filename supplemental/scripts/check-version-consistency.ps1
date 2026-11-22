@@ -123,18 +123,18 @@ $escapedVersionCode = [regex]::Escape([string]$androidVersionCode)
 $failures = [System.Collections.Generic.List[string]]::new()
 
 $sitePackage = Read-JsonFile $sitePackagePath
-Assert-Equal $failures "internal/site/package.json version" $Version $sitePackage.version
+Assert-Equal $failures "server/site/package.json version" $Version $sitePackage.version
 
 Assert-PatternSet $failures @(
     @{
         Path = "server\site\package-lock.json"
         Pattern = "(?s)^\s*\{\s*`"name`"\s*:\s*`"pulse`"\s*,\s*`"version`"\s*:\s*`"$escapedVersion`""
-        Label = "internal/site/package-lock.json root version"
+        Label = "server/site/package-lock.json root version"
     },
     @{
         Path = "server\site\package-lock.json"
         Pattern = "(?s)`"packages`"\s*:\s*\{\s*`"`"\s*:\s*\{\s*`"name`"\s*:\s*`"pulse`"\s*,\s*`"version`"\s*:\s*`"$escapedVersion`""
-        Label = "internal/site/package-lock.json package version"
+        Label = "server/site/package-lock.json package version"
     },
     @{ Path = "pulse.go"; Pattern = "var\s+Version\s*=\s*`"$escapedVersion`""; Label = "pulse.go Version" },
     @{ Path = "Makefile"; Pattern = "(?m)^AGENT_VERSION\s*\?=\s*$escapedVersion\s*$"; Label = "Makefile AGENT_VERSION" },
@@ -276,4 +276,5 @@ if ($failures.Count -gt 0) {
 
 Write-Host ""
 Write-Host "Version consistency check passed for $Version. Android versionCode: $androidVersionCode"
+
 

@@ -22,22 +22,22 @@ Push-Location $repoRoot
 try {
     $env:GOOS = "windows"
     $env:GOARCH = "amd64"
-    & $go build -o (Join-Path $releaseDir "pulse-agent.exe") -ldflags "-w -s -X gutenacht.site/pulse.Version=$Version" ./internal/cmd/agent
+    & $go build -o (Join-Path $releaseDir "pulse-agent.exe") -ldflags "-w -s -X gutenacht.site/pulse.Version=$Version" ./server/cmd/agent
     if ($LASTEXITCODE -ne 0) { throw "Windows Agent build failed" }
 
     if (-not (Test-Path $wails)) { throw "Wails CLI not found: $wails" }
-    Push-Location (Join-Path $repoRoot "windows\agent-config")
+    Push-Location (Join-Path $repoRoot "desktop\agent-config")
     try {
         & $wails build -clean -platform windows/amd64 -ldflags "-X gutenacht.site/pulse.Version=$Version"
         if ($LASTEXITCODE -ne 0) { throw "Agent config build failed" }
     } finally { Pop-Location }
-    $builtConfig = Join-Path $repoRoot "windows\agent-config\build\bin\agent-config.exe"
+    $builtConfig = Join-Path $repoRoot "desktop\agent-config\build\bin\agent-config.exe"
     if (-not (Test-Path $builtConfig)) { throw "Agent config artifact not found: $builtConfig" }
     Copy-Item -LiteralPath $builtConfig -Destination (Join-Path $releaseDir "agent-config.exe") -Force
 
     if (-not (Test-Path $InnoCompiler)) { throw "Inno Setup compiler not found: $InnoCompiler" }
     $env:PULSE_AGENT_VERSION = $Version
-    & $InnoCompiler (Join-Path $repoRoot "windows\installer\pulse-agent.iss")
+    & $InnoCompiler (Join-Path $repoRoot "desktop\installer\pulse-agent.iss")
     if ($LASTEXITCODE -ne 0) { throw "Inno Setup build failed" }
     Write-Host "Windows Agent installer generated: $releaseDir"
 } finally {
@@ -46,4 +46,7 @@ try {
     Remove-Item Env:\GOARCH -ErrorAction SilentlyContinue
     Remove-Item Env:\PULSE_AGENT_VERSION -ErrorAction SilentlyContinue
 }
+
+
+
 

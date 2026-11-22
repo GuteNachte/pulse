@@ -18,7 +18,7 @@ $resolvedTarget = Resolve-PulseVersion -Version $Version
 $targetVersion = $resolvedTarget.FullVersion
 $packagePath = Join-Path $repoRoot "server\site\package.json"
 if (-not (Test-Path -LiteralPath $packagePath)) {
-    throw "Repository root does not contain internal/site/package.json: $repoRoot"
+    throw "Repository root does not contain server/site/package.json: $repoRoot"
 }
 
 $currentVersion = (Get-Content -Raw -LiteralPath $packagePath | ConvertFrom-Json).version
@@ -155,4 +155,5 @@ try {
 }
 
 Write-Host "Pulse version updated from $currentVersion to $targetVersion across $($changedPaths.Count) files."
+
 

@@ -34,7 +34,7 @@ $rawConfig = Get-Content -LiteralPath $vercelPath -Raw -Encoding UTF8
 $config = $rawConfig | ConvertFrom-Json
 
 Assert-Equal $config.framework "vite" "Vercel framework must be Vite"
-Assert-Equal $config.outputDirectory "internal/site/dist" "Vercel output directory is incorrect"
+Assert-Equal $config.outputDirectory "server/site/dist" "Vercel output directory is incorrect"
 Assert-Contains $config.buildCommand "build:demo" "Vercel must use the demo build"
 Assert-Equal $config.rewrites[0].destination "/index.html" "SPA fallback is missing"
 
@@ -44,3 +44,4 @@ Assert-Contains $contentSecurityPolicy "connect-src 'self'" "CSP must block exte
 Assert-NotContains $rawConfig "192.168." "Vercel configuration must not contain private endpoints"
 
 Write-Host "Vercel demo configuration contract passed."
+

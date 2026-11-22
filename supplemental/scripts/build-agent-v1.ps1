@@ -35,7 +35,7 @@ try {
 	if ($goCommandPath) {
 		$env:GOOS = $OS
 		$env:GOARCH = $Arch
-		& $goCommandPath build -o $outputPath -ldflags $ldflags ./internal/cmd/agent
+		& $goCommandPath build -o $outputPath -ldflags $ldflags ./server/cmd/agent
 		if ($LASTEXITCODE -ne 0) {
 			throw "go build failed with exit code $LASTEXITCODE"
 		}
@@ -49,7 +49,7 @@ try {
 			-v pulse_go_build_cache:/root/.cache/go-build `
 			-w /app `
 			golang:alpine `
-			go build -o $containerOutputPath -ldflags $ldflags ./internal/cmd/agent
+			go build -o $containerOutputPath -ldflags $ldflags ./server/cmd/agent
 		if ($LASTEXITCODE -ne 0) {
 			throw "dockerized go build failed with exit code $LASTEXITCODE"
 		}
@@ -73,4 +73,5 @@ try {
 	Remove-Item Env:\GOOS -ErrorAction SilentlyContinue
 	Remove-Item Env:\GOARCH -ErrorAction SilentlyContinue
 }
+
 

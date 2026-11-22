@@ -31,7 +31,7 @@ try {
     $buildCommit = Get-ReleaseBuildCommit -RepoRoot $repoRoot
     $buildTime = Get-ReleaseBuildTime
 
-    docker buildx build --load --provenance=false --platform linux/amd64 --build-arg "HUB_VERSION=$Version" --build-arg "HUB_BUILD_COMMIT=$buildCommit" --build-arg "HUB_BUILD_TIME=$buildTime" -f internal/dockerfile_hub -t $Image .
+    docker buildx build --load --provenance=false --platform linux/amd64 --build-arg "HUB_VERSION=$Version" --build-arg "HUB_BUILD_COMMIT=$buildCommit" --build-arg "HUB_BUILD_TIME=$buildTime" -f server/dockerfile_hub -t $Image .
     if ($LASTEXITCODE -ne 0) {
         throw "Hub image build failed with exit code $LASTEXITCODE"
     }
@@ -52,4 +52,5 @@ try {
 } finally {
     Pop-Location
 }
+
 

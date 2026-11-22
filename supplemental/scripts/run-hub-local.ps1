@@ -115,7 +115,7 @@ if (-not $SkipBuild) {
     $buildCommit = Get-ReleaseBuildCommit -RepoRoot $repoRoot
     $buildTime = Get-ReleaseBuildTime
     Write-Step "Building $Image"
-    docker buildx build --load --provenance=false --platform linux/amd64 --build-arg "HUB_VERSION=$HubVersion" --build-arg "HUB_BUILD_COMMIT=$buildCommit" --build-arg "HUB_BUILD_TIME=$buildTime" -f internal/dockerfile_hub -t $Image .
+    docker buildx build --load --provenance=false --platform linux/amd64 --build-arg "HUB_VERSION=$HubVersion" --build-arg "HUB_BUILD_COMMIT=$buildCommit" --build-arg "HUB_BUILD_TIME=$buildTime" -f server/dockerfile_hub -t $Image .
     Prune-LocalDockerImageTags -Repository (Get-DockerImageRepository $Image) -Limit 2
 }
 
@@ -202,5 +202,6 @@ if ($health.StatusCode -ne 200) {
 
 docker ps --filter "name=$ContainerName" --format "table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}\t{{.Names}}"
 Write-Step "Ready: http://127.0.0.1:$Port"
+
 
 
