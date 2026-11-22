@@ -156,14 +156,14 @@ export default function Navbar() {
 							<ArchiveIcon className="h-[1.2rem] w-[1.2rem]" />
 						</NavIconLink>
 					)}
-					{moduleEnabled("smarthome") && (
-						<NavIconLink href={smarthomePath} label="智能家居" active={isActiveRoute("smarthome", smarthomePath)}>
-							<HousePlugIcon className="h-[1.2rem] w-[1.2rem]" />
-						</NavIconLink>
-					)}
 					{moduleEnabled("asset-monitoring") && (
 						<NavIconLink href={monitoringPath} label="资产监控" active={isActiveRoute("monitoring", monitoringPath)}>
 							<RadarIcon className="h-[1.2rem] w-[1.2rem]" />
+						</NavIconLink>
+					)}
+					{moduleEnabled("smarthome") && (
+						<NavIconLink href={smarthomePath} label="智能家居" active={isActiveRoute("smarthome", smarthomePath)}>
+							<HousePlugIcon className="h-[1.2rem] w-[1.2rem]" />
 						</NavIconLink>
 					)}
 					{moduleEnabled("client-monitoring") && (

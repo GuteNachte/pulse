@@ -6,7 +6,10 @@ export type ClearMonitoringPhase = "idle" | "confirm" | "running" | "done" | "er
 
 export type ClearMonitoringAction = "start" | "confirm" | "cancel" | "complete" | "fail"
 
-export function nextClearMonitoringPhase(phase: ClearMonitoringPhase, action: ClearMonitoringAction): ClearMonitoringPhase {
+export function nextClearMonitoringPhase(
+	phase: ClearMonitoringPhase,
+	action: ClearMonitoringAction
+): ClearMonitoringPhase {
 	switch (action) {
 		case "start":
 			return phase === "idle" ? "confirm" : phase

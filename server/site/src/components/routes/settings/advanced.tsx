@@ -176,7 +176,9 @@ function ClearMonitoringDataSection() {
 								<li>网站监控检查历史</li>
 								<li>全部告警与恢复记录</li>
 							</ul>
-							<div className="mt-2 text-muted-foreground">保留：资产资料、用户账号、权限、网页设置、机器连接配置和操作审计。</div>
+							<div className="mt-2 text-muted-foreground">
+								保留：资产资料、用户账号、权限、网页设置、机器连接配置和操作审计。
+							</div>
 						</div>
 					)}
 					{phase === "done" && counts && (
