@@ -20,7 +20,7 @@ if (-not $devScript.Contains('docker info 2>$null | Out-Null')) {
 $launcher = Get-Content -LiteralPath $launcherPath -Raw -Encoding UTF8
 foreach ($required in @(
     'cd /d "%~dp0"',
-    'supplemental\scripts\run-hub-dev.ps1',
+    'ops\scripts\run-hub-dev.ps1',
     'where pwsh.exe',
     'set "PULSE_POWERSHELL=pwsh.exe"',
     'set "PULSE_POWERSHELL=powershell.exe"',
@@ -62,3 +62,4 @@ try {
 }
 
 Write-Host "Pulse dev launcher test passed."
+

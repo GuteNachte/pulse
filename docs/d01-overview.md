@@ -84,7 +84,7 @@
 | `server/` | 后端主体与前端：`cmd/`（两个入口）、`hub/`（Hub 核心，133 文件）、`alerts/`、`records/`（指标记录与保留）、`users/`、`common/`、`entities/`（system/service/smart 实体类型）、`migrations/`（60+ 迁移）、`assetcatalog/`（资产参数注册表）、`tests/`（测试基建）、`site/`（React 前端 + Android）、5 个 `dockerfile_*` |
 | `server/site/` | 前端工程：`src/components`（含 `routes/` 页面、`ui/` 基础件）、`src/modules/`（11 个模块目录 + registry）、`src/lib`（工具）、`src/locales`（Lingui 多语言）、`android/`（Capacitor Android 工程）、`e2e/`（Playwright） |
 | `windows/` | Windows 侧交付物：`installer/`（Inno Setup 脚本 + fixtures）、`agent-config/`（Wails 桌面 GUI，独立 go.mod） |
-| `supplemental/` | 脚本与部署模板：`scripts/`（24 个 PS1/mjs：开发启动、构建、发布、版本校验、安装器测试、回滚演练）、`docker/`（agent/hub/local-dev/same-system 四组 compose 模板）、`licenses/` |
+| `ops/` | 脚本与部署模板：`scripts/`（24 个 PS1/mjs：开发启动、构建、发布、版本校验、安装器测试、回滚演练）、`docker/`（agent/hub/local-dev/same-system 四组 compose 模板）、`licenses/` |
 | `docs/` | 安装、Docker 上手、模块架构、Agent 能力边界、路线图与各版本更新记录；模块契约 `module-contract.json` |
 | `build/` | 构建产物目录（`dev`、`dev-logs`，未被 git 跟踪） |
 | `pulse_data/` | 本地运行的 PocketBase 数据目录（未跟踪） |
@@ -98,11 +98,11 @@
 | 类别 | 位置 |
 |---|---|
 | 源码主目录 | `agent/`、`server/`（后端）；`server/site/src/`（前端）；`windows/agent-config/`（桌面） |
-| 测试目录 | 与源码同目录内嵌（`*_test.go` 137 个、`*.test.ts` 78 个）+ `server/site/e2e/` + `agent/test-data/` + `supplemental/scripts/test-*.ps1`（14 个） |
+| 测试目录 | 与源码同目录内嵌（`*_test.go` 137 个、`*.test.ts` 78 个）+ `server/site/e2e/` + `agent/test-data/` + `ops/scripts/test-*.ps1`（14 个） |
 | 配置目录 | 无独立 config 目录：构建配置在根 `Makefile`、`server/site/*.config.ts`、`server/site/biome.json`、`server/site/tsconfig*.json`；CI 在 `.github/workflows/`；模块契约在 `docs/module-contract.json` |
 | 文档目录 | `docs/`（主）+ 根 `readme.md`/`SECURITY.md` |
-| 脚本/工具目录 | `supplemental/scripts/`；`agent/tools/fetchsmartctl/`；根 `Start-Pulse-Dev.cmd` |
-| 部署/CI 目录 | `server/dockerfile_hub`、`server/dockerfile_agent*`（×4 变体）；`supplemental/docker/`（4 组 compose）；`.github/workflows/`；`windows/installer/` |
+| 脚本/工具目录 | `ops/scripts/`；`agent/tools/fetchsmartctl/`；根 `Start-Pulse-Dev.cmd` |
+| 部署/CI 目录 | `server/dockerfile_hub`、`server/dockerfile_agent*`（×4 变体）；`ops/docker/`（4 组 compose）；`.github/workflows/`；`windows/installer/` |
 | 产物目录 | `build/`、`server/site/dist/`（构建时生成）、`pulse_data/`（运行时数据）、根 `hub.exe`（本地遗留） |
 
 ---
@@ -151,14 +151,14 @@
 | `npm run typecheck` | `tsc -p tsconfig.app.json --noEmit` |
 | `npm run test` | 串联 6 个子测试套件（registry/asset-center/modules/network-topology/websites 等，全部 `node --experimental-strip-types` 逐文件运行，合计 60+ 个测试文件） |
 | `npm run test:e2e:network-topology` | Playwright E2E |
-| `npm run check:versions` | 调 `supplemental/scripts/check-version-consistency.ps1` |
+| `npm run check:versions` | 调 `ops/scripts/check-version-consistency.ps1` |
 
 **日常开发（Windows）**：
 
 | 命令 | 用途 | 出处 |
 |---|---|---|
 | 双击 `Start-Pulse-Dev.cmd` | 启动/复用 Hub+Vite，健康检查后打开页面（优先 pwsh） | `Start-Pulse-Dev.cmd:1-25` |
-| `powershell -File supplemental/scripts/run-hub-dev.ps1 -Restart` | 强制重启开发环境 | `readme.md:41-44` |
+| `powershell -File ops/scripts/run-hub-dev.ps1 -Restart` | 强制重启开发环境 | `readme.md:41-44` |
 
 **版本验证四件套（发布前，`readme.md:78-83`）**：
 
@@ -166,7 +166,7 @@
 npm.cmd --prefix server/site run check -- --max-diagnostics=200
 npm.cmd --prefix server/site run build
 go test -tags=testing -count=1 -timeout=240s ./...
-powershell -NoProfile -ExecutionPolicy Bypass -File supplemental\scripts\check-version-consistency.ps1 -Version 1.0.6
+powershell -NoProfile -ExecutionPolicy Bypass -File ops\scripts\check-version-consistency.ps1 -Version 1.0.6
 ```
 
 **CI（`.github/workflows/`）**：quality.yml = gofmt 校验 + `go vet -tags=testing` + `go test -tags=testing -count=1 -timeout=300s ./...`（Go 1.26.x）+ npm ci/check/typecheck/test/build（Node 22）；vulncheck.yml = `govulncheck -show verbose ./...`；inactivity-actions.yml = 每日锁定无响应议题/PR。
@@ -252,7 +252,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File supplemental\scripts\check-v
 | 模块与设置 | `module_settings`、`system_settings`、`user_settings`✱ | module_settings 按用户/全局存 11 个模块的开关（`module_settings_collection.go`、`module_settings_global_scope.go`），是模块系统的数据基础 |
 | 已删除 | `quiet_hours`✱（`remove_quiet_hours_collection.go`） | 历史遗留，启动时移除 |
 
-配套的资产「参数注册表」不在数据库而在代码资源：`server/assetcatalog/asset-parameter-registry.json` + `parameter_registry.go`（各类型资产的参数定义，前端资产详情/编辑页共用，有专门测试与生成脚本 `supplemental/scripts/generate-asset-parameter-registry.mjs`）。
+配套的资产「参数注册表」不在数据库而在代码资源：`server/assetcatalog/asset-parameter-registry.json` + `parameter_registry.go`（各类型资产的参数定义，前端资产详情/编辑页共用，有专门测试与生成脚本 `ops/scripts/generate-asset-parameter-registry.mjs`）。
 
 ---
 
@@ -381,7 +381,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File supplemental\scripts\check-v
 ### 9.2 最可能存在的 3 类问题（给风险扫描定向）
 
 1. **权限/集合规则的漂移与双真源**：迁移 JSON 里内嵌一套旧规则（如 `assets_collections.go:13-17` 的 userMatches 旧规则），启动时又被 `collections.go:114-122` 覆盖成家庭共享新规则——同一集合的规则在两处定义、时间点不同；加上 `SHARE_ALL_SYSTEMS` 环境变量在四个文件里各自判断（collections.go、dashboard_summary.go:114、important_monitoring.go:294、systems/system.go:514），读模型一致性容易出现缝隙（历史上已发生过 PBL-023 这类读模型缺口，见 git log `29a9481d`）。
-2. **四端版本一致性与构建链的人工依赖**：Hub/Agent/Web/Android 必须同版本发布，靠 `supplemental/scripts/check-version-consistency.ps1` 保障；但 go.mod 声明 go 1.27 而 CI 固定 Go 1.26.x（quality.yml:22）依赖工具链自动下载、前端版本散布在 package.json/pulse.go/Makefile/About 页 JSON 多处，版本错位风险是结构性的。另外发布/构建关键路径在 24 个 PowerShell 脚本里，跨平台可重复性弱。
+2. **四端版本一致性与构建链的人工依赖**：Hub/Agent/Web/Android 必须同版本发布，靠 `ops/scripts/check-version-consistency.ps1` 保障；但 go.mod 声明 go 1.27 而 CI 固定 Go 1.26.x（quality.yml:22）依赖工具链自动下载、前端版本散布在 package.json/pulse.go/Makefile/About 页 JSON 多处，版本错位风险是结构性的。另外发布/构建关键路径在 24 个 PowerShell 脚本里，跨平台可重复性弱。
 3. **巨包与超长命令行的可维护性**：`server/hub` 单包 133 文件（asset_enrichment 系列 10+ 文件、asset_media 8+ 文件全在一个包里）；前端 `package.json` 的 `test:asset-center` 是一条串了 40+ 个 `node --experimental-strip-types` 的超长单行命令，且前端测试没有断言框架（纯 node 运行 .ts 测试文件），测试能力与 399 个文件的规模不匹配。
 
 ### 9.3 一眼看到但来不及细讲的异常
@@ -487,3 +487,5 @@ server/cmd/hub ──> server/hub ──> server/alerts（告警/通知，含 sh
 ---
 
 *报告完。Day 2 风险扫描建议优先级：① 集合规则双真源与 SHARE_ALL_SYSTEMS 四处判断的一致性；② 未提交的 60 文件工作区与版本一致性链；③ agent_connect/ws 链路的认证边界（配对限流、本机 token 回环限制、token 长度上限）。*
+
+

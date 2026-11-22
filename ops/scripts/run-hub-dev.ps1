@@ -38,7 +38,7 @@ function Sync-AgentReleases {
     )
     $source = Join-Path $RepoRoot "build\releases\agent"
     if (-not (Test-Path $source)) {
-        Write-Step "Agent release source not found; run supplemental\scripts\build-agent-v1.ps1 before installing agents"
+        Write-Step "Agent release source not found; run ops\scripts\build-agent-v1.ps1 before installing agents"
         return
     }
     $sourceManifest = Join-Path $source "manifest.json"
@@ -425,6 +425,7 @@ do {
         }
     }
 } while ($true)
+
 
 
 

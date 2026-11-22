@@ -370,7 +370,7 @@
 
 实现逻辑：
 
-- 发布入口是 `supplemental/scripts/publish-release-v1.ps1`。
+- 发布入口是 `ops/scripts/publish-release-v1.ps1`。
 - 版本一致性检查覆盖 Web、Hub、Agent、Android、Dockerfile、Compose、安装文档和发布脚本。
 - Harbor 镜像使用显式 tag，不使用 `latest`。
 - FlyNAS 正式部署目录是 `/vol1/1000/docker/pulse`。
@@ -410,3 +410,4 @@
 7. 设置、用户、备份、日志。
 8. 移动端 / Android。
 9. 发布部署和版本一致性。
+

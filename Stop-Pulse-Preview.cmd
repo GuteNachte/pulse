@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 
-set "PREVIEW_SCRIPT=%~dp0supplemental\scripts\run-hub-preview.ps1"
+set "PREVIEW_SCRIPT=%~dp0ops\scripts\run-hub-preview.ps1"
 if not exist "%PREVIEW_SCRIPT%" (
     echo Pulse preview script was not found: %PREVIEW_SCRIPT%
     pause
@@ -25,3 +25,4 @@ echo.
 echo Pulse production preview stopped. Run Start-Pulse-Dev.cmd to return to development.
 pause
 exit /b 0
+

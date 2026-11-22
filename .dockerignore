@@ -27,7 +27,7 @@ __debug_*
 
 # Documentation and supplemental files
 *.md
-supplemental
+ops
 freebsd-port
 
 # Test files (exclude from production builds)

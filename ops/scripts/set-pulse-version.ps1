@@ -82,24 +82,24 @@ foreach ($entry in @(
 }
 
 foreach ($relativePath in @(
-    "supplemental\scripts\build-agent-v1.ps1",
-    "supplemental\scripts\publish-agent-v1.ps1",
-    "supplemental\scripts\publish-hub-v1.ps1",
-    "supplemental\scripts\publish-release-v1.ps1",
-    "supplemental\scripts\verify-release-v1.ps1"
+    "ops\scripts\build-agent-v1.ps1",
+    "ops\scripts\publish-agent-v1.ps1",
+    "ops\scripts\publish-hub-v1.ps1",
+    "ops\scripts\publish-release-v1.ps1",
+    "ops\scripts\verify-release-v1.ps1"
 )) {
     $rules.Add((New-VersionRule $relativePath ('(?<prefix>\[string\]\s*\$Version\s*=\s*")' + $old + '(?<suffix>")') ('${prefix}' + $target + '${suffix}'))) | Out-Null
 }
 
-$rules.Add((New-VersionRule "supplemental\scripts\run-hub-dev.ps1" ('(?<prefix>\[string\]\s*\$HubVersion\s*=\s*")' + $old + '(?<suffix>")') ('${prefix}' + $target + '${suffix}'))) | Out-Null
-$rules.Add((New-VersionRule "supplemental\scripts\run-hub-local.ps1" ('(?<prefix>\[string\]\s*\$Image\s*=\s*"pulse-hub:)' + $old + '(?<suffix>")') ('${prefix}' + $target + '${suffix}'))) | Out-Null
-$rules.Add((New-VersionRule "supplemental\scripts\run-hub-local.ps1" ('(?<prefix>\[string\]\s*\$HubVersion\s*=\s*")' + $old + '(?<suffix>")') ('${prefix}' + $target + '${suffix}'))) | Out-Null
+$rules.Add((New-VersionRule "ops\scripts\run-hub-dev.ps1" ('(?<prefix>\[string\]\s*\$HubVersion\s*=\s*")' + $old + '(?<suffix>")') ('${prefix}' + $target + '${suffix}'))) | Out-Null
+$rules.Add((New-VersionRule "ops\scripts\run-hub-local.ps1" ('(?<prefix>\[string\]\s*\$Image\s*=\s*"pulse-hub:)' + $old + '(?<suffix>")') ('${prefix}' + $target + '${suffix}'))) | Out-Null
+$rules.Add((New-VersionRule "ops\scripts\run-hub-local.ps1" ('(?<prefix>\[string\]\s*\$HubVersion\s*=\s*")' + $old + '(?<suffix>")') ('${prefix}' + $target + '${suffix}'))) | Out-Null
 
 foreach ($entry in @(
-    @{ Path = "supplemental\docker\agent\docker-compose.yml"; Count = 1 },
-    @{ Path = "supplemental\docker\hub\docker-compose.yml"; Count = 3 },
-    @{ Path = "supplemental\docker\local-dev\docker-compose.yml"; Count = 1 },
-    @{ Path = "supplemental\docker\same-system\docker-compose.yml"; Count = 3 },
+    @{ Path = "ops\docker\agent\docker-compose.yml"; Count = 1 },
+    @{ Path = "ops\docker\hub\docker-compose.yml"; Count = 3 },
+    @{ Path = "ops\docker\local-dev\docker-compose.yml"; Count = 1 },
+    @{ Path = "ops\docker\same-system\docker-compose.yml"; Count = 3 },
     @{ Path = "server\site\index.html"; Count = 2 },
     @{ Path = "server\site\public\static\manifest.json"; Count = 1 },
     @{ Path = "docs\agent-1.0-install.md"; Count = 2 },
@@ -155,5 +155,6 @@ try {
 }
 
 Write-Host "Pulse version updated from $currentVersion to $targetVersion across $($changedPaths.Count) files."
+
 
 

@@ -171,8 +171,9 @@ if (-not $listener -or $listener.OwningProcess -ne $previewProcess.Id) {
 }
 
 Write-Step "Ready: http://localhost:$HubPort (production build, no Vite)"
-Write-Step "Stop with: powershell -NoProfile -ExecutionPolicy Bypass -File supplemental/scripts/run-hub-preview.ps1 -Stop"
+Write-Step "Stop with: powershell -NoProfile -ExecutionPolicy Bypass -File ops/scripts/run-hub-preview.ps1 -Stop"
 Write-Step "Back to development: run Start-Pulse-Dev.cmd"
 Start-Process "http://localhost:$HubPort"
+
 
 

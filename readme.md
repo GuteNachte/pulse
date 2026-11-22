@@ -30,7 +30,7 @@
 
 ```bash
 mkdir -p ~/pulse && cd ~/pulse
-curl -fsSLO https://raw.githubusercontent.com/GuteNachte/pulse/main/supplemental/docker/same-system/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/GuteNachte/pulse/main/ops/docker/same-system/docker-compose.yml
 docker compose up -d
 ```
 
@@ -38,7 +38,7 @@ docker compose up -d
 
 ## 发布流程
 
-项目自身的发版用 `supplemental/scripts/release.ps1` 向导一条命令完成（版本改写→验证→审计→构建→镜像→离线包→GitHub Release），流程详见 [docs/release-process.md](docs/release-process.md)。
+项目自身的发版用 `ops/scripts/release.ps1` 向导一条命令完成（版本改写→验证→审计→构建→镜像→离线包→GitHub Release），流程详见 [docs/release-process.md](docs/release-process.md)。
 
 ## 本地开发
 
@@ -47,7 +47,7 @@ Windows 日常开发直接双击项目根目录的 `Start-Pulse-Dev.cmd`：它�
 需要强制重启时仍使用标准维护命令：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File supplemental\scripts\run-hub-dev.ps1 -Restart
+powershell -NoProfile -ExecutionPolicy Bypass -File ops\scripts\run-hub-dev.ps1 -Restart
 ```
 
 启动后访问：
@@ -86,7 +86,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File supplemental\scripts\run-hub
 npm.cmd --prefix server/site run check -- --max-diagnostics=200
 npm.cmd --prefix server/site run build
 go test -tags=testing -count=1 -timeout=240s ./...
-pwsh -NoProfile -ExecutionPolicy Bypass -File supplemental\scripts\check-version-consistency.ps1 -Version 1.0.9
+pwsh -NoProfile -ExecutionPolicy Bypass -File ops\scripts\check-version-consistency.ps1 -Version 1.0.9
 ```
 
 ## 文档
@@ -101,3 +101,5 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File supplemental\scripts\check-version
 ## 许可证
 
 Pulse 包含自定义应用代码，同时保留上游开源项目的许可证义务。详见 [LICENSE](LICENSE)。
+
+

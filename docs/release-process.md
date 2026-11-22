@@ -1,6 +1,6 @@
 # 发布流程
 
-本文描述 Pulse 从「开发完成」到「用户可用」的完整发布流程。整条链由发布向导 `supplemental/scripts/release.ps1` 编排，复用既有的构建、校验与审计脚本。
+本文描述 Pulse 从「开发完成」到「用户可用」的完整发布流程。整条链由发布向导 `ops/scripts/release.ps1` 编排，复用既有的构建、校验与审计脚本。
 
 ## 前置要求
 
@@ -15,10 +15,10 @@
 
 ```powershell
 # 本地构建与验证（不发布）
-pwsh -NoProfile -ExecutionPolicy Bypass -File supplemental/scripts/release.ps1 -Version 1.0.9
+pwsh -NoProfile -ExecutionPolicy Bypass -File ops/scripts/release.ps1 -Version 1.0.9
 
 # 确认无误后正式发布（tag + push + GitHub Release）
-pwsh -NoProfile -ExecutionPolicy Bypass -File supplemental/scripts/release.ps1 -Version 1.0.9 -Publish
+pwsh -NoProfile -ExecutionPolicy Bypass -File ops/scripts/release.ps1 -Version 1.0.9 -Publish
 ```
 
 ## 向导步骤
@@ -71,5 +71,6 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File supplemental/scripts/release.ps1 -
 
 ## 安全边界
 
-- 步骤 3 的公开泄露审计**不可跳过**（除非明确 `-SkipAudit` 并自查）：当前树 + 全历史中的私有端点、操作者公网 IP、凭据形态内容都会被拦截，规则见 `supplemental/scripts/public-audit-rules.json`。
+- 步骤 3 的公开泄露审计**不可跳过**（除非明确 `-SkipAudit` 并自查）：当前树 + 全历史中的私有端点、操作者公网 IP、凭据形态内容都会被拦截，规则见 `ops/scripts/public-audit-rules.json`。
 - 发布动作（tag / push / Release）只在显式传入 `-Publish` 时执行。
+

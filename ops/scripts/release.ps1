@@ -47,11 +47,11 @@
     agent_releases 同步使用的本机 Hub 地址，默认 http://127.0.0.1:8090。
 
 .EXAMPLE
-    pwsh -File supplemental/scripts/release.ps1 -Version 1.0.9
+    pwsh -File ops/scripts/release.ps1 -Version 1.0.9
     本地完整构建与验证，结尾打印发布命令。
 
 .EXAMPLE
-    pwsh -File supplemental/scripts/release.ps1 -Version 1.0.9 -Publish
+    pwsh -File ops/scripts/release.ps1 -Version 1.0.9 -Publish
     本地构建验证后直接打 tag、推送并创建 GitHub Release。
 #>
 param(
@@ -272,7 +272,7 @@ if (-not $Publish) {
 
 全部本地步骤已通过。确认发布时执行：
 
-  pwsh -NoProfile -ExecutionPolicy Bypass -File supplemental/scripts/release.ps1 -Version $rawVersion -Publish
+  pwsh -NoProfile -ExecutionPolicy Bypass -File ops/scripts/release.ps1 -Version $rawVersion -Publish
 
 （将执行：git tag $tag → push github main+tag → gh release create 上传附件 → push origin main）
 "@ -ForegroundColor Green
@@ -315,5 +315,6 @@ Write-Step "Pulse $rawVersion 发布完成"
 Write-Host "  Release: https://github.com/GuteNachte/pulse/releases/tag/$tag"
 Write-Host "  镜像:    $ghcrHub / $ghcrAgent"
 Write-Host "  后续:    各部署实例 docker compose pull && docker compose up -d；Agent 从设置页受控升级。"
+
 
 

@@ -32,8 +32,8 @@ function New-PackageFixture {
     foreach ($relativePath in @(
         "build\releases\agent\$version\pulse-agent_windows_amd64.exe",
         "server\site\android\app\build\outputs\apk\debug\app-debug.apk",
-        "supplemental\docker\hub\docker-compose.yml",
-        "supplemental\docker\agent\docker-compose.yml",
+        "ops\docker\hub\docker-compose.yml",
+        "ops\docker\agent\docker-compose.yml",
         "LICENSE",
         "THIRD_PARTY_NOTICES.md"
     )) {
@@ -132,4 +132,5 @@ try {
         Remove-Item -LiteralPath $fixtureRoot -Recurse -Force
     }
 }
+
 

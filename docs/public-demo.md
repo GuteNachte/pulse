@@ -51,7 +51,7 @@ Remove-Item Env:PULSE_DEMO_BASE_URL
 
 ```powershell
 npm.cmd --prefix server/site run test:demo:screenshots
-pwsh -NoProfile -File supplemental/scripts/verify-demo-artifacts.ps1
+pwsh -NoProfile -File ops/scripts/verify-demo-artifacts.ps1
 ```
 
 完整路由验证不会重写仓库截图；只有显式执行 `test:demo:screenshots` 才会更新 `docs/media` 中的公开素材。
@@ -71,3 +71,4 @@ npx.cmd --yes vercel@50.28.0 rollback --scope gute-nacht
 ```
 
 回滚后重新运行远程路由验证，并确认稳定地址仍返回安全响应头和 HTTP `200`。
+

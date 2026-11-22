@@ -155,28 +155,28 @@ Assert-PatternSet $failures @(
 )
 
 $scriptDefaults = @(
-    "supplemental\scripts\build-agent-v1.ps1",
-    "supplemental\scripts\publish-agent-v1.ps1",
-    "supplemental\scripts\publish-hub-v1.ps1",
-    "supplemental\scripts\publish-release-v1.ps1",
-    "supplemental\scripts\verify-release-v1.ps1"
+    "ops\scripts\build-agent-v1.ps1",
+    "ops\scripts\publish-agent-v1.ps1",
+    "ops\scripts\publish-hub-v1.ps1",
+    "ops\scripts\publish-release-v1.ps1",
+    "ops\scripts\verify-release-v1.ps1"
 )
 foreach ($relativePath in $scriptDefaults) {
     Assert-FilePattern $failures $relativePath ('\[string\]\s*\$Version\s*=\s*"' + $escapedVersion + '"') "$relativePath default Version"
 }
 Assert-PatternSet $failures @(
     @{
-        Path = "supplemental\scripts\run-hub-dev.ps1"
+        Path = "ops\scripts\run-hub-dev.ps1"
         Pattern = '\[string\]\s*\$HubVersion\s*=\s*"' + $escapedVersion + '"'
         Label = "run-hub-dev HubVersion"
     },
     @{
-        Path = "supplemental\scripts\run-hub-local.ps1"
+        Path = "ops\scripts\run-hub-local.ps1"
         Pattern = '\[string\]\s*\$Image\s*=\s*"pulse-hub:' + $escapedVersion + '"'
         Label = "run-hub-local image tag"
     },
     @{
-        Path = "supplemental\scripts\run-hub-local.ps1"
+        Path = "ops\scripts\run-hub-local.ps1"
         Pattern = '\[string\]\s*\$HubVersion\s*=\s*"' + $escapedVersion + '"'
         Label = "run-hub-local HubVersion"
     }
@@ -187,19 +187,19 @@ $harborAgentImagePattern = '(?m)^'+'\s*image:'+'\s*[^\s]+/pulse-agent:'+$escaped
 $localHubImagePattern = "(?m)^\s*image:\s*pulse-hub:$escapedVersion\s*$"
 
 Assert-PatternSet $failures @(
-    @{ Path = "supplemental\docker\hub\docker-compose.yml"; Pattern = $harborHubImagePattern; Label = "Hub Compose pulse-hub image" },
-    @{ Path = "supplemental\docker\hub\docker-compose.yml"; Pattern = $harborAgentImagePattern; Label = "Hub Compose pulse-agent image" },
-    @{ Path = "supplemental\docker\same-system\docker-compose.yml"; Pattern = $harborHubImagePattern; Label = "Same-system Compose pulse-hub image" },
-    @{ Path = "supplemental\docker\same-system\docker-compose.yml"; Pattern = $harborAgentImagePattern; Label = "Same-system Compose pulse-agent image" },
-    @{ Path = "supplemental\docker\agent\docker-compose.yml"; Pattern = $harborAgentImagePattern; Label = "Agent Compose pulse-agent image" },
-    @{ Path = "supplemental\docker\local-dev\docker-compose.yml"; Pattern = $localHubImagePattern; Label = "Local dev Compose pulse-hub image" }
+    @{ Path = "ops\docker\hub\docker-compose.yml"; Pattern = $harborHubImagePattern; Label = "Hub Compose pulse-hub image" },
+    @{ Path = "ops\docker\hub\docker-compose.yml"; Pattern = $harborAgentImagePattern; Label = "Hub Compose pulse-agent image" },
+    @{ Path = "ops\docker\same-system\docker-compose.yml"; Pattern = $harborHubImagePattern; Label = "Same-system Compose pulse-hub image" },
+    @{ Path = "ops\docker\same-system\docker-compose.yml"; Pattern = $harborAgentImagePattern; Label = "Same-system Compose pulse-agent image" },
+    @{ Path = "ops\docker\agent\docker-compose.yml"; Pattern = $harborAgentImagePattern; Label = "Agent Compose pulse-agent image" },
+    @{ Path = "ops\docker\local-dev\docker-compose.yml"; Pattern = $localHubImagePattern; Label = "Local dev Compose pulse-hub image" }
 )
 
 Assert-ForbiddenPatternSet $failures @(
-    @{ Path = "supplemental\docker\agent\docker-compose.yml"; Pattern = "(?m)^\s*image:\s*\S+:latest\s*$"; Label = "supplemental\docker\agent\docker-compose.yml does not use latest image tag" },
-    @{ Path = "supplemental\docker\hub\docker-compose.yml"; Pattern = "(?m)^\s*image:\s*\S+:latest\s*$"; Label = "supplemental\docker\hub\docker-compose.yml does not use latest image tag" },
-    @{ Path = "supplemental\docker\local-dev\docker-compose.yml"; Pattern = "(?m)^\s*image:\s*\S+:latest\s*$"; Label = "supplemental\docker\local-dev\docker-compose.yml does not use latest image tag" },
-    @{ Path = "supplemental\docker\same-system\docker-compose.yml"; Pattern = "(?m)^\s*image:\s*\S+:latest\s*$"; Label = "supplemental\docker\same-system\docker-compose.yml does not use latest image tag" }
+    @{ Path = "ops\docker\agent\docker-compose.yml"; Pattern = "(?m)^\s*image:\s*\S+:latest\s*$"; Label = "ops\docker\agent\docker-compose.yml does not use latest image tag" },
+    @{ Path = "ops\docker\hub\docker-compose.yml"; Pattern = "(?m)^\s*image:\s*\S+:latest\s*$"; Label = "ops\docker\hub\docker-compose.yml does not use latest image tag" },
+    @{ Path = "ops\docker\local-dev\docker-compose.yml"; Pattern = "(?m)^\s*image:\s*\S+:latest\s*$"; Label = "ops\docker\local-dev\docker-compose.yml does not use latest image tag" },
+    @{ Path = "ops\docker\same-system\docker-compose.yml"; Pattern = "(?m)^\s*image:\s*\S+:latest\s*$"; Label = "ops\docker\same-system\docker-compose.yml does not use latest image tag" }
 )
 
 Assert-PatternSet $failures @(
@@ -251,10 +251,10 @@ $versionedTextFiles = @(
     "server\site\src\components\routes\settings\release-history.ts",
     "server\site\index.html",
     "server\site\public\static\manifest.json",
-    "supplemental\docker\agent\docker-compose.yml",
-    "supplemental\docker\hub\docker-compose.yml",
-    "supplemental\docker\local-dev\docker-compose.yml",
-    "supplemental\docker\same-system\docker-compose.yml",
+    "ops\docker\agent\docker-compose.yml",
+    "ops\docker\hub\docker-compose.yml",
+    "ops\docker\local-dev\docker-compose.yml",
+    "ops\docker\same-system\docker-compose.yml",
     "docs\agent-1.0-install.md",
     "docs\flynas-compose-checklist.md",
     "docs\local-dev-runbook.md",
@@ -276,5 +276,6 @@ if ($failures.Count -gt 0) {
 
 Write-Host ""
 Write-Host "Version consistency check passed for $Version. Android versionCode: $androidVersionCode"
+
 
 

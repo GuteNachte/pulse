@@ -71,7 +71,7 @@ try {
             "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
             "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
             "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
-            "pwsh -NoProfile -File supplemental/scripts/audit-public-repository.ps1",
+            "pwsh -NoProfile -File ops/scripts/audit-public-repository.ps1",
             "if: failure()"
         )) {
             if (-not $workflow.Contains($workflowContract)) {
@@ -213,3 +213,4 @@ PASSWORD: "YOUR_PASSWORD"
 } finally {
     Remove-Item -LiteralPath $fixtureRoot -Recurse -Force -ErrorAction SilentlyContinue
 }
+

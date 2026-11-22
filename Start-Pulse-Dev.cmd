@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 
-set "DEV_SCRIPT=%~dp0supplemental\scripts\run-hub-dev.ps1"
+set "DEV_SCRIPT=%~dp0ops\scripts\run-hub-dev.ps1"
 if not exist "%DEV_SCRIPT%" (
     echo Pulse development script was not found: %DEV_SCRIPT%
     pause
@@ -23,3 +23,4 @@ if errorlevel 1 (
 
 start "" "http://localhost:5173"
 exit /b 0
+

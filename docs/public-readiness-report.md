@@ -14,9 +14,9 @@
 ## 执行命令与工具
 
 ```powershell
-pwsh -NoProfile -File supplemental/scripts/test-public-repository-audit.ps1
-pwsh -NoProfile -File supplemental/scripts/audit-public-repository.ps1 -SkipHistoryScan
-pwsh -NoProfile -File supplemental/scripts/audit-public-repository.ps1
+pwsh -NoProfile -File ops/scripts/test-public-repository-audit.ps1
+pwsh -NoProfile -File ops/scripts/audit-public-repository.ps1 -SkipHistoryScan
+pwsh -NoProfile -File ops/scripts/audit-public-repository.ps1
 gitleaks version
 ```
 
@@ -51,3 +51,4 @@ gitleaks version
 - `npm ci` 当前报告 4 个依赖漏洞（1 个中危、2 个高危、1 个严重），需要在公开分发阶段评估可利用性并升级或记录接受依据，不能直接运行破坏性自动修复。
 - 历史重写会改变提交哈希；完成前不得推送、合并或把该分支作为公开源。
 - 本报告不是法律意见，也不替代第三方依赖许可证和运行环境安全审查。
+

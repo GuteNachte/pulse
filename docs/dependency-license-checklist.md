@@ -6,7 +6,7 @@
 
 - Web：`server/site/package.json`、`server/site/package-lock.json`
 - Hub / Agent：`go.mod`、`go.sum`
-- 随安装包提供的采集组件：`supplemental/licenses/LibreHardwareMonitor`、`supplemental/licenses/smartmontools`
+- 随安装包提供的采集组件：`ops/licenses/LibreHardwareMonitor`、`ops/licenses/smartmontools`
 - 基础运行时：PocketBase `v0.39.4`、PocketBase JS SDK `0.27.0`
 
 ## 本次核对结果
@@ -57,3 +57,4 @@ govulncheck ./...
 
 - 评估并修复 `golang.org/x/image` 与 `golang.org/x/text` 的 2 个实际命中漏洞；升级前需单独设计、备份、回归和用户确认。
 - 对随包采集组件继续保留来源、版本、许可证、哈希和卸载清单；不得把许可证不明或维护停滞的组件默认打进 Windows Agent。
+

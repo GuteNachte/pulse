@@ -35,16 +35,16 @@
 ## 本地无发布验证
 
 ```powershell
-pwsh -NoProfile -File supplemental/scripts/check-version-consistency.ps1 -Version 1.0.6-beta.1
-pwsh -NoProfile -File supplemental/scripts/test-package-public-release.ps1
-pwsh -NoProfile -File supplemental/scripts/test-public-release-workflow.ps1
-pwsh -NoProfile -File supplemental/scripts/audit-public-repository.ps1
+pwsh -NoProfile -File ops/scripts/check-version-consistency.ps1 -Version 1.0.6-beta.1
+pwsh -NoProfile -File ops/scripts/test-package-public-release.ps1
+pwsh -NoProfile -File ops/scripts/test-public-release-workflow.ps1
+pwsh -NoProfile -File ops/scripts/audit-public-repository.ps1
 ```
 
 有真实 Windows Agent 与 Android APK 后，可生成本地公开包：
 
 ```powershell
-pwsh -NoProfile -File supplemental/scripts/package-public-release.ps1 `
+pwsh -NoProfile -File ops/scripts/package-public-release.ps1 `
   -Version 1.0.6-beta.1 `
   -HubImage ghcr.io/OWNER/pulse-hub:1.0.6-beta.1 `
   -AgentImage ghcr.io/OWNER/pulse-agent:1.0.6-beta.1 `
@@ -87,7 +87,7 @@ git remote add private-mirror https://GITEA_HOST/OWNER/REPOSITORY.git
 默认命令只 fetch 公开源并显示精确 ref 与 `git push --dry-run --porcelain` 结果：
 
 ```powershell
-pwsh -NoProfile -File supplemental/scripts/sync-private-mirror.ps1 `
+pwsh -NoProfile -File ops/scripts/sync-private-mirror.ps1 `
   -SourceRemote public `
   -MirrorRemote private-mirror
 ```
@@ -95,7 +95,7 @@ pwsh -NoProfile -File supplemental/scripts/sync-private-mirror.ps1 `
 检查清单后才允许应用，并且确认值必须与 `git remote get-url private-mirror` 完全一致：
 
 ```powershell
-pwsh -NoProfile -File supplemental/scripts/sync-private-mirror.ps1 `
+pwsh -NoProfile -File ops/scripts/sync-private-mirror.ps1 `
   -SourceRemote public `
   -MirrorRemote private-mirror `
   -Apply `
@@ -107,3 +107,4 @@ pwsh -NoProfile -File supplemental/scripts/sync-private-mirror.ps1 `
 ## 费用与风险
 
 GitHub 公共仓库、公开 Releases 和公开 GHCR 包通常不直接收费，公共仓库的 GitHub Actions 也通常有较宽松政策；实际额度、保留期和计费规则可能调整，正式创建仓库时必须以目标账号当日显示的 GitHub 计划为准。风险主要是公开内容不可逆传播、Actions 或存储额度变化、Actions 供应链，以及错误 tag 触发候选发布。双重门禁、最小权限、所有 `uses:` 固定到已核验提交、固定 Gitleaks 校验和本地安全镜像用于降低这些风险。
+

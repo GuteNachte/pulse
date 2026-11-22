@@ -132,7 +132,7 @@ Linux / 飞牛 / NAS 上部署 Hub 时，标准方式是 Hub 和 Hub 同机 Agen
 推荐使用：
 
 ```text
-supplemental/docker/hub/docker-compose.yml
+ops/docker/hub/docker-compose.yml
 ```
 
 首次部署不用先在 Hub 页面添加 Hub 所在机器；标准 Compose 会用 loopback-only Hub 同机 Token 自动注册 Hub 同机 Agent，页面显示真实机器名并带 `Hub` 标签，且这条 Hub 机器记录不能删除：
@@ -151,3 +151,4 @@ docker compose up -d
 - Windows 主机版：在设置页 Agent 管理中点击更新；如果版本已最新，只回报“已是最新版”。
 - Linux 容器版：在设置页 Agent 管理中点击更新；需要容器挂载 Docker / Podman socket 才能拉取镜像并重建自身容器。
 - 两种模式都只依赖 `TOKEN` 和 `HUB_URL` 完成接入。
+

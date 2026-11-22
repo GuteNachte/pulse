@@ -14,17 +14,17 @@ $fixtureFiles = @(
     "server\dockerfile_agent",
     "server\dockerfile_agent_intel",
     "server\dockerfile_hub",
-    "supplemental\scripts\build-agent-v1.ps1",
-    "supplemental\scripts\publish-agent-v1.ps1",
-    "supplemental\scripts\publish-hub-v1.ps1",
-    "supplemental\scripts\publish-release-v1.ps1",
-    "supplemental\scripts\verify-release-v1.ps1",
-    "supplemental\scripts\run-hub-dev.ps1",
-    "supplemental\scripts\run-hub-local.ps1",
-    "supplemental\docker\agent\docker-compose.yml",
-    "supplemental\docker\hub\docker-compose.yml",
-    "supplemental\docker\local-dev\docker-compose.yml",
-    "supplemental\docker\same-system\docker-compose.yml",
+    "ops\scripts\build-agent-v1.ps1",
+    "ops\scripts\publish-agent-v1.ps1",
+    "ops\scripts\publish-hub-v1.ps1",
+    "ops\scripts\publish-release-v1.ps1",
+    "ops\scripts\verify-release-v1.ps1",
+    "ops\scripts\run-hub-dev.ps1",
+    "ops\scripts\run-hub-local.ps1",
+    "ops\docker\agent\docker-compose.yml",
+    "ops\docker\hub\docker-compose.yml",
+    "ops\docker\local-dev\docker-compose.yml",
+    "ops\docker\same-system\docker-compose.yml",
     "server\site\src\components\routes\settings\about.tsx",
     "server\site\src\components\routes\settings\release-history.ts",
     "server\site\src\lib\agent-install.ts",
@@ -150,4 +150,5 @@ try {
         Remove-Item -LiteralPath $rollbackFixtureRoot -Recurse -Force
     }
 }
+
 

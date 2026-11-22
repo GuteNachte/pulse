@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 
-set "PREVIEW_SCRIPT=%~dp0supplemental\scripts\run-hub-preview.ps1"
+set "PREVIEW_SCRIPT=%~dp0ops\scripts\run-hub-preview.ps1"
 if not exist "%PREVIEW_SCRIPT%" (
     echo Pulse preview script was not found: %PREVIEW_SCRIPT%
     pause
@@ -25,3 +25,4 @@ echo.
 echo Pulse production preview is running at http://localhost:8090
 echo Stop it with Stop-Pulse-Preview.cmd before returning to development.
 exit /b 0
+

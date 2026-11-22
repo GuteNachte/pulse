@@ -47,8 +47,8 @@ if (-not [System.IO.Path]::IsPathRooted($OutputDirectory)) {
 
 foreach ($required in @(
     @{ Path = $WindowsAgentPath; Label = "Windows Agent" },
-    @{ Path = (Join-Path $repoRoot "supplemental\docker\hub\docker-compose.yml"); Label = "Hub Compose template" },
-    @{ Path = (Join-Path $repoRoot "supplemental\docker\agent\docker-compose.yml"); Label = "Agent Compose template" },
+    @{ Path = (Join-Path $repoRoot "ops\docker\hub\docker-compose.yml"); Label = "Hub Compose template" },
+    @{ Path = (Join-Path $repoRoot "ops\docker\agent\docker-compose.yml"); Label = "Agent Compose template" },
     @{ Path = (Join-Path $repoRoot "LICENSE"); Label = "LICENSE" },
     @{ Path = (Join-Path $repoRoot "THIRD_PARTY_NOTICES.md"); Label = "third-party notices" }
 ) + @(
@@ -128,11 +128,11 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "LICENSE") -Destination (Join-Path $
 Copy-Item -LiteralPath (Join-Path $repoRoot "THIRD_PARTY_NOTICES.md") -Destination (Join-Path $OutputDirectory "THIRD_PARTY_NOTICES.md") -Force
 
 Set-PublicComposeImages `
-    -SourcePath (Join-Path $repoRoot "supplemental\docker\hub\docker-compose.yml") `
+    -SourcePath (Join-Path $repoRoot "ops\docker\hub\docker-compose.yml") `
     -DestinationPath (Join-Path $OutputDirectory "docker-compose.yml") `
     -IncludeHub $true
 Set-PublicComposeImages `
-    -SourcePath (Join-Path $repoRoot "supplemental\docker\agent\docker-compose.yml") `
+    -SourcePath (Join-Path $repoRoot "ops\docker\agent\docker-compose.yml") `
     -DestinationPath (Join-Path $OutputDirectory "pulse-agent.yml") `
     -IncludeHub $false
 
@@ -182,3 +182,4 @@ $checksumLines = foreach ($name in $checksumNames) {
 )
 
 Write-Host "Public release package prepared: $OutputDirectory"
+
