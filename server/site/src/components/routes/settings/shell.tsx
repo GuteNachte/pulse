@@ -137,7 +137,7 @@ export default function SettingsShell() {
 	}
 
 	return (
-		<div className="mb-14 lg:mb-0 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-5 lg:overflow-hidden">
+		<div className="mb-14 lg:mb-0 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[15rem_minmax(0,1fr)] pulse-card-gap lg:overflow-hidden">
 			<aside className="min-w-0 overflow-visible rounded-lg border border-border/70 bg-card p-2 shadow-none lg:h-full lg:overflow-y-auto">
 				<SidebarNav items={visibleItems} activeKey={activeKey} />
 			</aside>
