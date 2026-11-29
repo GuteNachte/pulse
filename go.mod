@@ -2,6 +2,8 @@ module gutenacht.site/pulse
 
 go 1.27
 
+toolchain go1.27.4
+
 require (
 	github.com/Microsoft/go-winio v0.6.2
 	github.com/blang/semver v3.5.1+incompatible
