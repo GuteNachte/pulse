@@ -50,7 +50,7 @@ for (const capture of captures) {
 
 test("social preview", async ({ page }) => {
 	await page.setViewportSize({ width: 1280, height: 640 })
-	await openStableDemoPage(page, "/", "今日状态")
+	await openStableDemoPage(page, "/", "待处理事项")
 	await mkdir(dirname(socialPreviewPath), { recursive: true })
 	await page.screenshot({ path: socialPreviewPath, animations: "disabled" })
 })
