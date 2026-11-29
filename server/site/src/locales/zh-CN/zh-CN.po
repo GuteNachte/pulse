@@ -917,15 +917,15 @@ msgstr "测试通知已发送"
 #: src/components/routes/settings/notifications.tsx:452
 #: src/components/routes/settings/notifications.tsx:467
 msgid "测试邮件发送失败"
-msgstr ""
+msgstr "测试邮件发送失败"
 
 #: src/components/routes/settings/notifications.tsx:459
 msgid "测试邮件已发送"
-msgstr ""
+msgstr "测试邮件已发送"
 
 #: src/components/routes/settings/notifications.tsx:460
 msgid "请到收件箱查收测试邮件。"
-msgstr ""
+msgstr "请到收件箱查收测试邮件。"
 
 #: src/components/routes/settings/notifications.tsx:529
 msgid "请检查对应通知服务是否收到消息。"

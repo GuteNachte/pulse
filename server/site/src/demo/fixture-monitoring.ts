@@ -269,7 +269,27 @@ export const demoUserSettings = [
 	},
 ]
 
-export const demoModuleSettings: ModuleSettingRecord[] = []
+// 可选模块自 PBL-006 起默认关闭，演示站必须显式启用全部可选模块，才能完整展示
+// 拓扑、监控、容器与智能家居（等价于一个真实在用的完整实例）。
+// fixture-core.test.ts 守护：注册表里每个可选模块都必须在这里有开启记录。
+export const demoModuleSettings: ModuleSettingRecord[] = [
+	"smarthome",
+	"asset-monitoring",
+	"client-monitoring",
+	"website-monitoring",
+	"asset-presence",
+	"network-topology",
+	"alerts",
+	"notifications",
+	"agent-management",
+].map((moduleId) => ({
+	...demoRecordBase(`demo-module-${moduleId}`, "demo_module_settings", "module_settings"),
+	user: "",
+	module_id: moduleId,
+	enabled: true,
+	created: DEMO_TIMESTAMP,
+	updated: DEMO_TIMESTAMP,
+}))
 
 export const demoBackups = [
 	{

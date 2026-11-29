@@ -1,7 +1,9 @@
 import assert from "node:assert/strict"
 import { demoAuthRecord, demoAuthToken, disableDemoRealtime, shouldUseRealtime } from "./auth.ts"
 
-assert.equal(demoAuthRecord.role, "readonly")
+// 演示身份是管理员：需要看到编辑页与管理入口；所有写操作由写守卫与 MSW 405 双重拒绝
+// （见 write-guard.test.ts 与 handlers.test.ts），管理员角色只影响可见性。
+assert.equal(demoAuthRecord.role, "admin")
 assert.equal(demoAuthRecord.email, "visitor@demo.example.com")
 assert.equal(demoAuthRecord.id, "demo_user_00001")
 assert.equal(demoAuthToken.split(".").length, 3)
